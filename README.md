@@ -1,36 +1,29 @@
-# TVBox 自动更新源
+# 影窗点播订阅
 
-影视仓 / TVBox 可用的自动更新播放源仓库。每 **3 天**由 GitHub Actions 自动拉取最新可用源并刷新缓存，保证地址始终可用。
+本仓库 fork 自 [fswws/tvbox-source](https://github.com/fswws/tvbox-source)，在上游定时更新流程中增加影窗点播订阅。
 
-## 使用方式（影视仓/TVBox）
+在影窗的「播放设置」中导入：
 
-| 设置项 | 填写地址 |
-|---|---|
-| **配置地址** | `https://fastly.jsdelivr.net/gh/fswws/tvbox-source@main/tvbox.json` |
-| **直播地址** | `https://fastly.jsdelivr.net/gh/fswws/tvbox-source@main/live.json` |
-
-> 配置地址为「多仓」聚合列表，也可以直接把 `vod/dom_1.json` 等单仓地址填入（单仓/多仓均可，应用会自动识别）。
-
-## 更新机制
-
-- 工作流 `.github/workflows/update-live.yml` 每 3 天（北京时间 06:30）自动运行一次，也可手动 `workflow_dispatch` 触发。
-- `update_sources.py` 从 `sources.json` 候选池拉取各源，逐项校验（配置可解析、站点 ≥3 个；直播列表非空且含频道），将可用源缓存到本仓库，并重新生成 `tvbox.json` 与 `live.json`。
-- 国内点播、国内直播默认各保留 **5 个**最新可用源（首次构建为 10 个）；海外点播、海外直播各 **5 个**，随每次更新同步刷新。
-- 所有对外地址统一走 `fastly.jsdelivr.net` 加速，国内网络可直接访问。
-
-## 目录结构
-
-```
-tvbox.json        多仓聚合配置（自动生成）
-live.json         直播源配置（自动生成）
-sources.json      候选源池（手动维护，增删候选改这里）
-update_sources.py 更新脚本（自动生成上述配置）
-vod/              点播源缓存（dom_1~N.json 国内；oversea_1~5.json 海外）
-live/             直播源缓存（dom_1~N.* 国内；oversea_1~5.* 海外）
-last_update.json  最近一次更新汇总
+```text
+https://raw.githubusercontent.com/johnshuxian/tvbox-source/main/vod-yingchuang.json
 ```
 
-## 注意事项
+订阅包含 `sources`（CMS 直连点播接口）和 `sites`（原影窗订阅提供的 XPTV JS 规则）。Windows、macOS、Android 和 Android TV 支持 XPTV 规则；其他平台的支持情况以影窗说明为准。TVBox 的 JAR、DRPY 等规则不等同于 XPTV 规则，不会被当作影窗规则导入。
 
-- 播放源均为社区公开接口，可能随时变化；每次更新都会重新校验并替换失效源。
-- 本仓库仅做技术聚合与缓存，不保证任何第三方源长期可用，请遵守相关法律法规。
+## 更新方式
+
+- GitHub Actions 按 `30 22 */3 * *` 定时运行，也可以在 Actions 中手动运行。按 UTC 的月份日期每三天触发，跨月不一定间隔 72 小时。
+- `update_sources.py` 拉取 `sources.json` 中的 TVBox 候选配置，并提取所有成功读取的配置作为检测候选；候选清单由维护者手动维护。
+- `probe-yingchuang.mjs` 合并候选和影窗原订阅的 CMS 接口，检查搜索结果、详情和 HTTP(S) 播放地址，按地址去重后生成 `vod-yingchuang.json`。规则仅保留来自影窗原订阅的 XPTV 条目。
+- `vod-yingchuang.report.json` 记录检测时间、各接口的结果和失败原因。网络或关键词可能影响检测结果；通过检测不代表视频一定能播放。如果所有 CMS 接口均未通过，脚本报错并保留上一次订阅。
+
+本地运行（需要 Python 3 和 Node.js 22）：
+
+```bash
+npm ci --ignore-scripts
+python update_sources.py
+node probe-yingchuang.mjs yingchuang-input.json vod-yingchuang.json
+node --test probe-yingchuang.test.mjs
+```
+
+原上游生成的 `tvbox.json`、`live.json` 和直播列表仍供兼容的客户端使用，不属于影窗点播订阅。

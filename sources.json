@@ -38,7 +38,7 @@
     { "key": "kr", "name": "韩国频道", "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/kr.m3u" }
   ],
   "cdns": {
-    "jsdelivr_base": "https://fastly.jsdelivr.net/gh/fswws/tvbox-source@main"
+    "jsdelivr_base": "https://fastly.jsdelivr.net/gh/johnshuxian/tvbox-source@main"
   },
   "counts": {
     "domestic_vod": 5,

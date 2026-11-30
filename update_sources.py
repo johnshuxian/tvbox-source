@@ -279,6 +279,9 @@ def main():
         except Exception as e:
             print(f"[dom-vod] 失败 {cand['name']}: {e}")
     dom_vod_selected = dom_vod_ok[:dom_vod_n]
+    # 影窗检测所有成功获取的配置，避免只从前五个配置中遗漏直连点播接口。
+    with open(os.path.join(out, "yingchuang-input.json"), "w", encoding="utf-8") as f:
+        json.dump({"sites": [site for _, cfg, _ in dom_vod_ok for site in cfg["sites"]]}, f, ensure_ascii=False)
     for i, (name, cfg, usable) in enumerate(dom_vod_selected, 1):
         with open(os.path.join(out, "vod", f"dom_{i}.json"), "w", encoding="utf-8") as f:
             json.dump(cfg, f, ensure_ascii=False)
