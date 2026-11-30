@@ -2,6 +2,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "cheerio": "1.0.0",
     "json5": "2.2.3"
   }
 }

@@ -1,0 +1,763 @@
+{
+  "pages": [
+    {
+      "name": "巨量资源",
+      "url": "https://www.zzzypro.com/sites/760.html",
+      "sites": [
+        {
+          "name": "巨量资源",
+          "type": 1,
+          "api": "https://api.juliang.live/api/provide/vod/at/json/"
+        },
+        {
+          "name": "巨量资源",
+          "type": 1,
+          "api": "https://api.juliang.live/api/provide/vod/from/jlm3u8/at/json/"
+        },
+        {
+          "name": "巨量资源",
+          "type": 1,
+          "api": "https://api.juliang.live/api/provide/vod/from/jlplayer/at/json/"
+        },
+        {
+          "name": "巨量资源",
+          "type": 1,
+          "api": "https://api.juliang.live/api/provide/vod/"
+        }
+      ]
+    },
+    {
+      "name": "芒果资源",
+      "url": "https://www.zzzypro.com/sites/819.html",
+      "sites": [
+        {
+          "name": "芒果资源",
+          "type": 1,
+          "api": "https://caiji.mgzyapi.com/api.php/provide/vod/at/json/"
+        },
+        {
+          "name": "芒果资源",
+          "type": 1,
+          "api": "https://caiji.mgzyapi.com/api.php/provide/vod/from/mgtv/at/json/"
+        },
+        {
+          "name": "芒果资源",
+          "type": 1,
+          "api": "https://caiji.mgzyapi.com/api.php/provide/vod/from/m3u8/at/json/"
+        }
+      ]
+    },
+    {
+      "name": "吉吉资源",
+      "url": "https://www.zzzypro.com/sites/855.html",
+      "sites": [
+        {
+          "name": "吉吉资源",
+          "type": 1,
+          "api": "http://caiji.jjzyapi.com/api.php/provide/vod/at/json/"
+        },
+        {
+          "name": "吉吉资源",
+          "type": 1,
+          "api": "http://caiji.jjzyapi.com/api.php/provide/vod/from/jjzy/at/json/"
+        },
+        {
+          "name": "吉吉资源",
+          "type": 1,
+          "api": "http://caiji.jjzyapi.com/api.php/provide/vod/from/jjm3u8/at/json/"
+        }
+      ]
+    },
+    {
+      "name": "樱花资源",
+      "url": "https://www.zzzypro.com/sites/854.html",
+      "sites": [
+        {
+          "name": "樱花资源",
+          "type": 1,
+          "api": "https://m3u8.apiyhzy.com/api.php/provide/vod/"
+        }
+      ]
+    },
+    {
+      "name": "OKZhibo 直播源",
+      "url": "https://www.zzzypro.com/sites/853.html",
+      "sites": []
+    },
+    {
+      "name": "厂长资源",
+      "url": "https://www.zzzypro.com/sites/816.html",
+      "sites": [
+        {
+          "name": "厂长资源",
+          "type": 1,
+          "api": "https://api.changzhang.tv/api.php/provide/vod/"
+        },
+        {
+          "name": "厂长资源",
+          "type": 1,
+          "api": "https://api.changzhang.tv/api.php/provide/vod/from/changzhang/"
+        },
+        {
+          "name": "厂长资源",
+          "type": 1,
+          "api": "https://api.changzhang.tv/api.php/provide/vod/from/changzhangm3u8/"
+        }
+      ]
+    },
+    {
+      "name": "母鸡资源",
+      "url": "https://www.zzzypro.com/sites/806.html",
+      "sites": [
+        {
+          "name": "母鸡资源",
+          "type": 1,
+          "api": "https://mujiziyuan00.com/api.php/provide/vod/"
+        },
+        {
+          "name": "母鸡资源",
+          "type": 1,
+          "api": "https://mujiziyuan00.com/api.php/provide/vod/?at=json"
+        }
+      ]
+    },
+    {
+      "name": "天涯资源",
+      "url": "https://www.zzzypro.com/sites/753.html",
+      "sites": [
+        {
+          "name": "天涯资源",
+          "type": 1,
+          "api": "https://tyyszyapi.com/api.php/provide/vod/"
+        },
+        {
+          "name": "天涯资源",
+          "type": 1,
+          "api": "https://ty.tyyszy5.com/api.php/provide/vod/"
+        },
+        {
+          "name": "天涯资源",
+          "type": 1,
+          "api": "https://tyyszyapi.com/api.php/provide/vod/at/json/"
+        },
+        {
+          "name": "天涯资源",
+          "type": 1,
+          "api": "https://ty.tyyszy5.com/api.php/provide/vod/at/json/"
+        }
+      ]
+    },
+    {
+      "name": "360资源",
+      "url": "https://www.zzzypro.com/sites/733.html",
+      "sites": [
+        {
+          "name": "360资源",
+          "type": 1,
+          "api": "https://360zyzz.com/api.php/provide/vod"
+        },
+        {
+          "name": "360资源",
+          "type": 1,
+          "api": "https://360zyzz.com/api.php/provide/vod/at/json"
+        },
+        {
+          "name": "360资源",
+          "type": 1,
+          "api": "https://360zyzz.com/api.php/provide/vod/from/360m3u8/at/json"
+        }
+      ]
+    },
+    {
+      "name": "最大资源",
+      "url": "https://www.zzzypro.com/sites/729.html",
+      "sites": [
+        {
+          "name": "最大资源",
+          "type": 1,
+          "api": "https://api.zuidapi.com/api.php/provide/vod/from/zuidam3u8/at/json/"
+        },
+        {
+          "name": "最大资源",
+          "type": 1,
+          "api": "https://api.zuidapi.com/api.php/provide/vod/from/http/at/json/"
+        },
+        {
+          "name": "最大资源",
+          "type": 1,
+          "api": "https://api.zuidapi.com/api.php/provide/vod/from/zuidam3u8/"
+        }
+      ]
+    },
+    {
+      "name": "ok资源站",
+      "url": "https://www.zzzypro.com/sites/727.html",
+      "sites": [
+        {
+          "name": "ok资源站",
+          "type": 1,
+          "api": "http://api.okzyw.net/api.php/provide/vod/from/okm3u8/at/json"
+        },
+        {
+          "name": "ok资源站",
+          "type": 1,
+          "api": "https://api.okzyw.net/api.php/provide/vod/"
+        }
+      ]
+    },
+    {
+      "name": "西瓜资源",
+      "url": "https://www.zzzypro.com/sites/713.html",
+      "sites": [
+        {
+          "name": "西瓜资源",
+          "type": 1,
+          "api": "https://caiji.xgzyapi.com/api.php/provide/vod/at/json/"
+        },
+        {
+          "name": "西瓜资源",
+          "type": 1,
+          "api": "https://caiji.xgzyapi.com/api.php/provide/vod/from/xigua/at/json/"
+        },
+        {
+          "name": "西瓜资源",
+          "type": 1,
+          "api": "https://caiji.xgzyapi.com/api.php/provide/vod/from/xiguam3u8/at/json/"
+        }
+      ]
+    },
+    {
+      "name": "无水印资源",
+      "url": "https://www.zzzypro.com/sites/657.html",
+      "sites": [
+        {
+          "name": "无水印资源",
+          "type": 1,
+          "api": "https://api.wsyzy.net/api.php/provide/vod/from/wsym3u8/at/json"
+        },
+        {
+          "name": "无水印资源",
+          "type": 1,
+          "api": "https://api.wsyzy.net/api.php/provide/vod/"
+        }
+      ]
+    },
+    {
+      "name": "非凡资源",
+      "url": "https://www.zzzypro.com/sites/655.html",
+      "sites": [
+        {
+          "name": "非凡资源",
+          "type": 1,
+          "api": "http://api.ffzyapi.com/api.php/provide/vod/at/json/"
+        },
+        {
+          "name": "非凡资源",
+          "type": 1,
+          "api": "http://api.ffzyapi.com/api.php/provide/vod/from/feifan/at/json/"
+        },
+        {
+          "name": "非凡资源",
+          "type": 1,
+          "api": "http://api.ffzyapi.com/api.php/provide/vod/from/ffm3u8/at/json/"
+        }
+      ]
+    },
+    {
+      "name": "爱奇艺影视",
+      "url": "https://www.zzzypro.com/sites/492.html",
+      "sites": [
+        {
+          "name": "爱奇艺影视",
+          "type": 1,
+          "api": "https://www.iqiyizyapi.com/api.php/provide/vod/at/json/"
+        },
+        {
+          "name": "爱奇艺影视",
+          "type": 1,
+          "api": "https://www.iqiyizyapi.com/api.php/provide/vod/"
+        }
+      ]
+    },
+    {
+      "name": "牛牛资源",
+      "url": "https://www.zzzypro.com/sites/491.html",
+      "sites": [
+        {
+          "name": "牛牛资源",
+          "type": 1,
+          "api": "https://api.niuniuzy.me/api.php/provide/vod/from/nnm3u8/at/json"
+        }
+      ]
+    },
+    {
+      "name": "鸭鸭资源",
+      "url": "https://www.zzzypro.com/sites/490.html",
+      "sites": [
+        {
+          "name": "鸭鸭资源",
+          "type": 1,
+          "api": "https://cj.yayazy.net/api.php/provide/vod/from/yym3u8/at/json"
+        },
+        {
+          "name": "鸭鸭资源",
+          "type": 1,
+          "api": "https://cj.yayazy.net/api.php/provide/vod/"
+        },
+        {
+          "name": "鸭鸭资源",
+          "type": 1,
+          "api": "https://cj2.yayazy.net/api.php/provide/vod/from/yym3u8/at/json"
+        },
+        {
+          "name": "鸭鸭资源",
+          "type": 1,
+          "api": "https://cj2.yayazy.net/api.php/provide/vod/"
+        }
+      ]
+    },
+    {
+      "name": "猫眼资源",
+      "url": "https://www.zzzypro.com/sites/488.html",
+      "sites": [
+        {
+          "name": "猫眼资源",
+          "type": 1,
+          "api": "https://api.maoyanapi.top/api.php/provide/vod"
+        },
+        {
+          "name": "猫眼资源",
+          "type": 1,
+          "api": "https://api.maoyanapi.top/api.php/provide/vod/at/json"
+        },
+        {
+          "name": "猫眼资源",
+          "type": 1,
+          "api": "https://api.maoyanapi.top/api.php/provide/vod/from/mym3u8/at/json"
+        }
+      ]
+    },
+    {
+      "name": "优质资源站",
+      "url": "https://www.zzzypro.com/sites/360.html",
+      "sites": [
+        {
+          "name": "优质资源站",
+          "type": 1,
+          "api": "https://api.yyzy-tv.vip/inc/ldg_api_all.php"
+        },
+        {
+          "name": "优质资源站",
+          "type": 1,
+          "api": "https://api.yyzy-tv.vip/inc/ldg_api.php"
+        }
+      ]
+    },
+    {
+      "name": "电影天堂资源",
+      "url": "https://www.zzzypro.com/sites/295.html",
+      "sites": [
+        {
+          "name": "电影天堂资源",
+          "type": 1,
+          "api": "http://caiji.dyttzyapi.com/api.php/provide/vod/at/json/"
+        }
+      ]
+    },
+    {
+      "name": "虎牙资源",
+      "url": "https://www.zzzypro.com/sites/260.html",
+      "sites": [
+        {
+          "name": "虎牙资源",
+          "type": 1,
+          "api": "https://www.huyaapi.com/api.php/provide/vod/at/json"
+        },
+        {
+          "name": "虎牙资源",
+          "type": 1,
+          "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8/at/json/"
+        },
+        {
+          "name": "虎牙资源",
+          "type": 1,
+          "api": "https://www.huyaapi.com/api.php/provide/vod/from/hyyun/at/json/"
+        },
+        {
+          "name": "虎牙资源",
+          "type": 1,
+          "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8/at/json"
+        },
+        {
+          "name": "虎牙资源",
+          "type": 1,
+          "api": "https://www.huyaapi.com/api.php/provide/vod/from/hyyun/at/json"
+        }
+      ]
+    },
+    {
+      "name": "iKun资源",
+      "url": "https://www.zzzypro.com/sites/213.html",
+      "sites": [
+        {
+          "name": "iKun资源",
+          "type": 1,
+          "api": "https://ikunzyapi.com/api.php/provide/vod"
+        },
+        {
+          "name": "iKun资源",
+          "type": 1,
+          "api": "https://ikunzyapi.com/api.php/provide/vod/at/json"
+        },
+        {
+          "name": "iKun资源",
+          "type": 1,
+          "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json"
+        }
+      ]
+    },
+    {
+      "name": "麒麟资源",
+      "url": "https://www.zzzypro.com/sites/207.html",
+      "sites": [
+        {
+          "name": "麒麟资源",
+          "type": 1,
+          "api": "http://www.qilinzyz.com/api.php/provide/vod/"
+        },
+        {
+          "name": "麒麟资源",
+          "type": 1,
+          "api": "https://www.qilinzyz.com/api.php/provide/vod/"
+        },
+        {
+          "name": "麒麟资源",
+          "type": 1,
+          "api": "https://www.qilinzyz.com/api.php/provide/vod/from/qq/"
+        },
+        {
+          "name": "麒麟资源",
+          "type": 1,
+          "api": "https://www.qilinzyz.com/api.php/provide/vod/from/qiyi/"
+        },
+        {
+          "name": "麒麟资源",
+          "type": 1,
+          "api": "https://www.qilinzyz.com/api.php/provide/vod/from/youku/"
+        },
+        {
+          "name": "麒麟资源",
+          "type": 1,
+          "api": "https://www.qilinzyz.com/api.php/provide/vod/from/mgtv/"
+        },
+        {
+          "name": "麒麟资源",
+          "type": 1,
+          "api": "https://www.qilinzyz.com/api.php/provide/vod/from/bilibili/"
+        },
+        {
+          "name": "麒麟资源",
+          "type": 1,
+          "api": "https://www.qilinzyz.com/api.php/provide/vod/at/json/"
+        }
+      ]
+    },
+    {
+      "name": "索尼资源",
+      "url": "https://www.zzzypro.com/sites/81.html",
+      "sites": [
+        {
+          "name": "索尼资源",
+          "type": 1,
+          "api": "https://suoniapi.com/api.php/provide/vod/from/snm3u8/at/json"
+        },
+        {
+          "name": "索尼资源",
+          "type": 1,
+          "api": "https://suoniapi.com/api.php/provide/vod/"
+        }
+      ]
+    },
+    {
+      "name": "极速资源",
+      "url": "https://www.zzzypro.com/sites/79.html",
+      "sites": [
+        {
+          "name": "极速资源",
+          "type": 1,
+          "api": "https://jszyapi.com/api.php/provide/vod"
+        },
+        {
+          "name": "极速资源",
+          "type": 1,
+          "api": "https://jszyapi.com/api.php/provide/vod/at/json"
+        },
+        {
+          "name": "极速资源",
+          "type": 1,
+          "api": "https://jszyapi.com/api.php/provide/vod/from/jsyun/at/json"
+        },
+        {
+          "name": "极速资源",
+          "type": 1,
+          "api": "https://jszyapi.com/api.php/provide/vod/from/jsm3u8/at/json"
+        }
+      ]
+    },
+    {
+      "name": "暴风资源",
+      "url": "https://www.zzzypro.com/sites/78.html",
+      "sites": [
+        {
+          "name": "暴风资源",
+          "type": 1,
+          "api": "https://bfzyapi.com/api.php/provide/vod/at/json"
+        },
+        {
+          "name": "暴风资源",
+          "type": 1,
+          "api": "https://bfzyapi.com/api.php/provide/vod/"
+        }
+      ]
+    },
+    {
+      "name": "豪华资源",
+      "url": "https://www.zzzypro.com/sites/73.html",
+      "sites": [
+        {
+          "name": "豪华资源",
+          "type": 1,
+          "api": "https://hhzyapi.com/api.php/provide/vod"
+        },
+        {
+          "name": "豪华资源",
+          "type": 1,
+          "api": "https://hhzyapi.com/api.php/provide/vod/at/json"
+        },
+        {
+          "name": "豪华资源",
+          "type": 1,
+          "api": "https://hhzyapi.com/api.php/provide/vod/from/hhyun/at/json"
+        },
+        {
+          "name": "豪华资源",
+          "type": 1,
+          "api": "https://hhzyapi.com/api.php/provide/vod/from/hhm3u8/at/json"
+        }
+      ]
+    },
+    {
+      "name": "快车资源",
+      "url": "https://www.zzzypro.com/sites/70.html",
+      "sites": [
+        {
+          "name": "快车资源",
+          "type": 1,
+          "api": "https://caiji.kuaichezy.org/api.php/provide/vod/at/json/"
+        },
+        {
+          "name": "快车资源",
+          "type": 1,
+          "api": "https://caiji.kuaichezy.org/api.php/provide/vod/"
+        }
+      ]
+    },
+    {
+      "name": "速播资源",
+      "url": "https://www.zzzypro.com/sites/69.html",
+      "sites": [
+        {
+          "name": "速播资源",
+          "type": 1,
+          "api": "https://subocj.com/api.php/provide/vod"
+        },
+        {
+          "name": "速播资源",
+          "type": 1,
+          "api": "https://subocj.com/api.php/provide/vod/at/json"
+        },
+        {
+          "name": "速播资源",
+          "type": 1,
+          "api": "https://subocj.com/api.php/provide/vod/from/subyun/at/json"
+        },
+        {
+          "name": "速播资源",
+          "type": 1,
+          "api": "https://subocj.com/api.php/provide/vod/from/subm3u8/at/json"
+        }
+      ]
+    },
+    {
+      "name": "新浪资源",
+      "url": "https://www.zzzypro.com/sites/68.html",
+      "sites": [
+        {
+          "name": "新浪资源",
+          "type": 1,
+          "api": "https://api.xinlangapi.com/xinlangapi.php/provide/vod/at/json/"
+        },
+        {
+          "name": "新浪资源",
+          "type": 1,
+          "api": "https://api.xinlangapi.com/xinlangapi.php/provide/vod/from/xlyun/at/json/"
+        },
+        {
+          "name": "新浪资源",
+          "type": 1,
+          "api": "https://api.xinlangapi.com/xinlangapi.php/provide/vod/from/xlm3u8/at/json/"
+        },
+        {
+          "name": "新浪资源",
+          "type": 1,
+          "api": "https://api.xinlangapi.com/xinlangapi.php/provide/vod/josn"
+        },
+        {
+          "name": "新浪资源",
+          "type": 1,
+          "api": "https://api.xinlangapi.com/xinlangapi.php/provide/vod/from/xlm3u8/"
+        }
+      ]
+    },
+    {
+      "name": "光速资源",
+      "url": "https://www.zzzypro.com/sites/52.html",
+      "sites": [
+        {
+          "name": "光速资源",
+          "type": 1,
+          "api": "https://api.guangsuapi.com/api.php/provide/vod/at/json/"
+        },
+        {
+          "name": "光速资源",
+          "type": 1,
+          "api": "https://api.guangsuapi.com/api.php/provide/vod/from/gsyun/at/json/"
+        },
+        {
+          "name": "光速资源",
+          "type": 1,
+          "api": "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8/at/json/"
+        },
+        {
+          "name": "光速资源",
+          "type": 1,
+          "api": "https://api.guangsuapi.com/api.php/provide/vod/josn"
+        },
+        {
+          "name": "光速资源",
+          "type": 1,
+          "api": "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8/"
+        }
+      ]
+    },
+    {
+      "name": "无尽资源",
+      "url": "https://www.zzzypro.com/sites/51.html",
+      "sites": [
+        {
+          "name": "无尽资源",
+          "type": 1,
+          "api": "https://api.wujinapi.me/api.php/provide/vod/from/wjm3u8/at/json/"
+        },
+        {
+          "name": "无尽资源",
+          "type": 1,
+          "api": "https://api.wujinapi.me/api.php/provide/vod/from/wjm3u8/"
+        }
+      ]
+    },
+    {
+      "name": "红牛资源",
+      "url": "https://www.zzzypro.com/sites/49.html",
+      "sites": [
+        {
+          "name": "红牛资源",
+          "type": 1,
+          "api": "https://www.hongniuzy2.com/api.php/provide/vod/at/json/"
+        },
+        {
+          "name": "红牛资源",
+          "type": 1,
+          "api": "https://www.hongniuzy2.com/api.php/provide/vod/from/hnyun/at/json/"
+        },
+        {
+          "name": "红牛资源",
+          "type": 1,
+          "api": "https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8/at/json/"
+        },
+        {
+          "name": "红牛资源",
+          "type": 1,
+          "api": "https://www.hongniuzy2.com/api.php/provide/vod/at/josn/"
+        },
+        {
+          "name": "红牛资源",
+          "type": 1,
+          "api": "https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8/at/josn/"
+        },
+        {
+          "name": "红牛资源",
+          "type": 1,
+          "api": "https://www.hongniuzy3.com/api.php/provide/vod/at/json/"
+        },
+        {
+          "name": "红牛资源",
+          "type": 1,
+          "api": "https://www.hongniuzy3.com/api.php/provide/vod/from/hnyun/at/json/"
+        },
+        {
+          "name": "红牛资源",
+          "type": 1,
+          "api": "https://www.hongniuzy3.com/api.php/provide/vod/from/hnm3u8/at/json/"
+        }
+      ]
+    },
+    {
+      "name": "魔都资源",
+      "url": "https://www.zzzypro.com/sites/45.html",
+      "sites": [
+        {
+          "name": "魔都资源",
+          "type": 1,
+          "api": "https://www.mdzyapi.com/api.php/provide/vod/at/json/"
+        },
+        {
+          "name": "魔都资源",
+          "type": 1,
+          "api": "https://www.mdzyapi.com/api.php/provide/vod/"
+        }
+      ]
+    },
+    {
+      "name": "金鹰资源",
+      "url": "https://www.zzzypro.com/sites/32.html",
+      "sites": [
+        {
+          "name": "金鹰资源",
+          "type": 1,
+          "api": "https://jyzyapi.com/provide/vod/at/json/"
+        },
+        {
+          "name": "金鹰资源",
+          "type": 1,
+          "api": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/json/"
+        },
+        {
+          "name": "金鹰资源",
+          "type": 1,
+          "api": "https://jyzyapi.com/provide/vod/from/jinyingyun/at/json/"
+        },
+        {
+          "name": "金鹰资源",
+          "type": 1,
+          "api": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/json"
+        },
+        {
+          "name": "金鹰资源",
+          "type": 1,
+          "api": "https://jyzyapi.com/provide/vod/from/jinyingyun/at/json"
+        }
+      ]
+    }
+  ]
+}

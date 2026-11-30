@@ -6,6 +6,19 @@ import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseIndex, parseDetail } from "./zzzypro.mjs";
+
+test("只提取影视分类详情中的 VOD 接口，并转换 XML 地址", () => {
+  const html = `<div class="d-flex flex-fill"><i id="term-6"></i></div><div class="row"><div class="url-card"><a class="card" href="/sites/1.html"><strong>影视</strong></a></div></div><div class="d-flex flex-fill"><i id="term-5"></i></div><div class="row"><div class="url-card"><a class="card" href="/sites/2.html"><strong>其他</strong></a></div></div>`;
+  assert.deepEqual(parseIndex(html, "https://example.com/"), [{ name: "影视", url: "https://example.com/sites/1.html" }]);
+  const detail = `<article id="site-detail">XML：https://api.example.com/api.php/provide/vod/at/xml/；https://api.example.com/provide/vod/?at=xml；<a href="https://api.example.com/api.php/provide/vod/?ac=list">JSON</a> https://example.com/inc/ldg_api_all.php https://example.com/other</article>`;
+  assert.deepEqual(parseDetail(detail, "影视"), [
+    { name: "影视", type: 1, api: "https://api.example.com/api.php/provide/vod/at/json/" },
+    { name: "影视", type: 1, api: "https://api.example.com/provide/vod/?at=json" },
+    { name: "影视", type: 1, api: "https://example.com/inc/ldg_api_all.php" },
+    { name: "影视", type: 1, api: "https://api.example.com/api.php/provide/vod/" },
+  ]);
+});
 
 test("仅合并 TVBox CMS 和指定的 XPTV 规则，规则订阅失败时保留旧结果", async () => {
   const dir = await mkdtemp(path.join(tmpdir(), "yingchuang-test-"));
@@ -14,7 +27,11 @@ test("仅合并 TVBox CMS 和指定的 XPTV 规则，规则订阅失败时保留
     response.setHeader("content-type", "application/json");
     if (url.pathname === "/base") {
       response.end(JSON.stringify({ sites: [{ name: "XPTV", type: 3, ext: `${base}/rule.js` }] }));
-    } else if (url.pathname === "/cms") {
+    } else if (url.pathname === "/index") {
+      response.end(`<div class="d-flex flex-fill"><i id="term-6"></i></div><div class="row"><div class="url-card"><a class="card" href="/sites/1.html"><strong>导航站</strong></a></div></div>`);
+    } else if (url.pathname === "/sites/1.html") {
+      response.end(`<article id="site-detail">${base}/api.php/provide/vod/at/xml/</article>`);
+    } else if (url.pathname === "/cms" || url.pathname.startsWith("/api.php/provide/vod")) {
       response.end(JSON.stringify(url.searchParams.has("ac")
         ? { list: [{ vod_id: 1, vod_name: "长安", vod_play_url: "第一集$https://example.com/video.m3u8" }] }
         : { class: [{ type_name: "电影" }] }));
@@ -29,7 +46,7 @@ test("仅合并 TVBox CMS 和指定的 XPTV 规则，规则订阅失败时保留
   const output = path.join(dir, "vod.json");
   const run = () => new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [script, input, output], {
-      env: { ...process.env, YINGCHUANG_XPTV_SUBSCRIPTION: `${base}/base` },
+      env: { ...process.env, YINGCHUANG_XPTV_SUBSCRIPTION: `${base}/base`, YINGCHUANG_ZZZYPRO_URL: `${base}/index`, YINGCHUANG_ZZZYPRO_CACHE: path.join(dir, "cache.json") },
       stdio: "ignore",
     });
     child.on("error", reject);
@@ -42,7 +59,10 @@ test("仅合并 TVBox CMS 和指定的 XPTV 规则，规则订阅失败时保留
     ] }));
     assert.equal(await run(), 0);
     const result = JSON.parse(await readFile(output, "utf8"));
-    assert.deepEqual(result.sources, [{ name: "CMS", url: `${base}/cms`, isAdult: false }]);
+    assert.deepEqual(result.sources, [
+      { name: "CMS", url: `${base}/cms`, isAdult: false },
+      { name: "导航站", url: `${base}/api.php/provide/vod/at/json/`, isAdult: false },
+    ]);
     assert.deepEqual(result.sites.map((site) => site.name), ["XPTV"]);
     const before = await readFile(output, "utf8");
     server.removeAllListeners("request");

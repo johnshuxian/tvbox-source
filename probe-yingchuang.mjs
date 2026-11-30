@@ -2,6 +2,7 @@ import { createDecipheriv } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import JSON5 from "json5";
+import { updateZzzypro } from "./zzzypro.mjs";
 
 const [
   subscriptionUrl,
@@ -103,6 +104,7 @@ function configAddresses(address) {
 }
 
 async function loadConfig(entry) {
+  if (entry.data) return { ...entry, fetchedUrl: entry.url };
   const errors = [];
   for (const address of configAddresses(entry.url)) {
     try {
@@ -126,7 +128,9 @@ async function loadConfig(entry) {
 function sourceKey(address) {
   const url = new URL(address);
   for (const key of ["ac", "wd", "ids", "pg"]) url.searchParams.delete(key);
-  const normalizedPath = url.pathname.split("/").filter(Boolean).join("/");
+  if (url.searchParams.get("at")?.toLowerCase() === "json") url.searchParams.delete("at");
+  // XML 转成的 /at/json 与同接口默认 JSON 地址属于同一线路。
+  const normalizedPath = url.pathname.replace(/\/at\/json\/?$/i, "").split("/").filter(Boolean).join("/");
   return `${url.host.toLowerCase()}/${normalizedPath}?${url.searchParams.toString()}`;
 }
 
@@ -215,9 +219,12 @@ async function probe(candidate) {
   return result;
 }
 
-// TVBox 配置只提取 CMS，XPTV 规则单独从明确指定的订阅获取。
+// TVBox 和影视导航提取 CMS，XPTV 规则单独从明确指定的订阅获取。
+const zzzyproUrl = process.env.YINGCHUANG_ZZZYPRO_URL || "https://www.zzzypro.com/";
+const zzzyproSites = await updateZzzypro(process.env.YINGCHUANG_ZZZYPRO_CACHE || "zzzypro-candidates.json", zzzyproUrl);
 const queue = [
   { name: "TVBox 候选", url: subscriptionUrl, depth: 0 },
+  { name: "站长资源站影视资源", url: zzzyproUrl, data: { sites: zzzyproSites }, depth: 0 },
   { name: "XPTV 订阅", url: process.env.YINGCHUANG_XPTV_SUBSCRIPTION || "https://raw.githubusercontent.com/fangkuia/XPTV/refs/heads/main/VOD/XPTV.json", depth: 0 },
 ];
 const visited = new Set();
