@@ -6,6 +6,76 @@
       "isAdult": false
     },
     {
+      "name": "淘片┃采集",
+      "url": "https://taopianapi.com/cjapi/mc/vod/json.html",
+      "isAdult": false
+    },
+    {
+      "name": "非凡┃资源",
+      "url": "http://ffzy1.tv/api.php/provide/vod/",
+      "isAdult": false
+    },
+    {
+      "name": "量子┃资源",
+      "url": "https://lzizy1.com/api.php/provide/vod/",
+      "isAdult": false
+    },
+    {
+      "name": "虎牙采集",
+      "url": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
+      "isAdult": false
+    },
+    {
+      "name": "豪华资源",
+      "url": "https://hhzyapi.com/api.php/provide/vod",
+      "isAdult": false
+    },
+    {
+      "name": "暴风影音",
+      "url": "https://app.bfzyapi.com/api.php/provide/vod/",
+      "isAdult": false
+    },
+    {
+      "name": "金鹰┃影视",
+      "url": "https://jyzyapi.com/provide/vod/",
+      "isAdult": false
+    },
+    {
+      "name": "高清┃2K",
+      "url": "https://api.1080zyku.com/inc/apijson.php",
+      "isAdult": false
+    },
+    {
+      "name": "红牛┃采集",
+      "url": "https://www.hongniuzy2.com/api.php/provide/vod/",
+      "isAdult": false
+    },
+    {
+      "name": "极速资源",
+      "url": "https://jszyapi.com/api.php/provide/vod",
+      "isAdult": false
+    },
+    {
+      "name": "玛丽┃秒播",
+      "url": "https://360zy.com/api.php/provide/vod",
+      "isAdult": false
+    },
+    {
+      "name": "爱坤┃影视",
+      "url": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json",
+      "isAdult": false
+    },
+    {
+      "name": "非凡┃资源",
+      "url": "http://cj.ffzyapi.com/api.php/provide/vod/",
+      "isAdult": false
+    },
+    {
+      "name": "量子┃资源",
+      "url": "http://cj.lziapi.com/api.php/provide/vod/",
+      "isAdult": false
+    },
+    {
       "name": "芒果资源",
       "url": "https://caiji.mgzyapi.com/api.php/provide/vod/at/json/",
       "isAdult": false
@@ -122,27 +192,12 @@
     },
     {
       "name": "虎牙资源",
-      "url": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8/at/json",
-      "isAdult": false
-    },
-    {
-      "name": "虎牙资源",
       "url": "https://www.huyaapi.com/api.php/provide/vod/from/hyyun/at/json",
       "isAdult": false
     },
     {
       "name": "iKun资源",
       "url": "https://ikunzyapi.com/api.php/provide/vod",
-      "isAdult": false
-    },
-    {
-      "name": "iKun资源",
-      "url": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json",
-      "isAdult": false
-    },
-    {
-      "name": "极速资源",
-      "url": "https://jszyapi.com/api.php/provide/vod",
       "isAdult": false
     },
     {
@@ -158,11 +213,6 @@
     {
       "name": "暴风资源",
       "url": "https://bfzyapi.com/api.php/provide/vod/",
-      "isAdult": false
-    },
-    {
-      "name": "豪华资源",
-      "url": "https://hhzyapi.com/api.php/provide/vod",
       "isAdult": false
     },
     {
@@ -237,11 +287,6 @@
     },
     {
       "name": "红牛资源",
-      "url": "https://www.hongniuzy2.com/api.php/provide/vod/at/json/",
-      "isAdult": false
-    },
-    {
-      "name": "红牛资源",
       "url": "https://www.hongniuzy2.com/api.php/provide/vod/from/hnyun/at/json/",
       "isAdult": false
     },
@@ -278,11 +323,6 @@
     {
       "name": "魔都资源",
       "url": "https://www.mdzyapi.com/api.php/provide/vod/",
-      "isAdult": false
-    },
-    {
-      "name": "金鹰资源",
-      "url": "https://jyzyapi.com/provide/vod/at/json/",
       "isAdult": false
     },
     {
