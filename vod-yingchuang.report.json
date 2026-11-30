@@ -1,14 +1,14 @@
 {
   "inputUrl": "yingchuang-input.json",
-  "checkedAt": "2026-11-30T11:52:27.550Z",
+  "checkedAt": "2026-11-30T12:06:04.677Z",
   "keyword": "长安",
   "summary": {
     "configs": 3,
     "parsedConfigs": 3,
-    "directEntries": 140,
-    "uniqueEndpoints": 105,
-    "ruleEntries": 813,
-    "usable": 67
+    "directEntries": 111,
+    "uniqueDomains": 38,
+    "ruleEntries": 244,
+    "usable": 24
   },
   "configs": [
     {
@@ -16,7 +16,7 @@
       "url": "yingchuang-input.json",
       "fetchedUrl": "yingchuang-input.json",
       "error": "",
-      "siteCount": 848
+      "siteCount": 245
     },
     {
       "name": "站长资源站影视资源",
@@ -65,600 +65,6 @@
     },
     {
       "names": [
-        "👒┃小胡┃资源┃"
-      ],
-      "attempts": [
-        {
-          "name": "👒┃小胡┃资源┃",
-          "url": "http://c.小胡.icu/api.php/provide/vod/",
-          "status": "不可用",
-          "error": "fetch failed"
-        }
-      ],
-      "selected": null
-    },
-    {
-      "names": [
-        "索尼资源",
-        "🐉┃索尼┃高清"
-      ],
-      "attempts": [
-        {
-          "name": "索尼资源",
-          "url": "https://suoniapi.com/api.php/provide/vod/",
-          "status": "不可用",
-          "error": "接口未返回 JSON：暂不支持搜索"
-        },
-        {
-          "name": "🐉┃索尼┃高清",
-          "url": "https://suoniapi.com/api.php/provide/vod/?ac=list",
-          "status": "不可用",
-          "error": "接口未返回 JSON：暂不支持搜索"
-        }
-      ],
-      "selected": null
-    },
-    {
-      "names": [
-        "🕹️淘片┃采集"
-      ],
-      "attempts": [
-        {
-          "name": "🕹️淘片┃采集",
-          "url": "https://taopianapi.com/cjapi/mc/vod/json.html",
-          "status": "可用",
-          "error": "",
-          "searchCount": 30,
-          "exampleTitle": "长安女子鉴",
-          "categoryCount": 30,
-          "adultCategoryCount": 0,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "🕹️淘片┃采集",
-        "url": "https://taopianapi.com/cjapi/mc/vod/json.html",
-        "status": "可用",
-        "error": "",
-        "searchCount": 30,
-        "exampleTitle": "长安女子鉴",
-        "categoryCount": 30,
-        "adultCategoryCount": 0,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "🥗┃非凡┃资源"
-      ],
-      "attempts": [
-        {
-          "name": "🥗┃非凡┃资源",
-          "url": "http://ffzy1.tv/api.php/provide/vod/",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "长安女子录",
-          "categoryCount": 31,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "🥗┃非凡┃资源",
-        "url": "http://ffzy1.tv/api.php/provide/vod/",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "长安女子录",
-        "categoryCount": 31,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "🥑┃量子┃资源"
-      ],
-      "attempts": [
-        {
-          "name": "🥑┃量子┃资源",
-          "url": "https://lzizy1.com/api.php/provide/vod/",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "长安月边关雪",
-          "categoryCount": 40,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "🥑┃量子┃资源",
-        "url": "https://lzizy1.com/api.php/provide/vod/",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "长安月边关雪",
-        "categoryCount": 40,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "🦁┃四九┃资源"
-      ],
-      "attempts": [
-        {
-          "name": "🦁┃四九┃资源",
-          "url": "https://49zy1.com/api.php/provide/vod/?ac=list",
-          "status": "不可用",
-          "error": "fetch failed"
-        }
-      ],
-      "selected": null
-    },
-    {
-      "names": [
-        "🛰️飞速┃采集"
-      ],
-      "attempts": [
-        {
-          "name": "🛰️飞速┃采集",
-          "url": "https://www.feisuzyapi.com/api.php/provide/vod/?ac=list",
-          "status": "不可用",
-          "error": "fetch failed"
-        }
-      ],
-      "selected": null
-    },
-    {
-      "names": [
-        "🐯┃奇虎┃采集"
-      ],
-      "attempts": [
-        {
-          "name": "🐯┃奇虎┃采集",
-          "url": "https://caiji.qhzyapi.com/api.php/provide/vod/",
-          "status": "不可用",
-          "error": "fetch failed"
-        }
-      ],
-      "selected": null
-    },
-    {
-      "names": [
-        "⛱┃可可┃采集"
-      ],
-      "attempts": [
-        {
-          "name": "⛱┃可可┃采集",
-          "url": "https://kekezy1.com/api.php/provide/vod/?ac=list",
-          "status": "不可用",
-          "error": "fetch failed"
-        }
-      ],
-      "selected": null
-    },
-    {
-      "names": [
-        "🐯虎牙采集",
-        "虎牙资源"
-      ],
-      "attempts": [
-        {
-          "name": "🐯虎牙采集",
-          "url": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-          "categoryCount": 44,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "🐯虎牙采集",
-        "url": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-        "categoryCount": 44,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "豪华资源",
-        "🦊火狐采集",
-        "🔥️火狐┃秒播"
-      ],
-      "attempts": [
-        {
-          "name": "豪华资源",
-          "url": "https://hhzyapi.com/api.php/provide/vod",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-          "categoryCount": 48,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "豪华资源",
-        "url": "https://hhzyapi.com/api.php/provide/vod",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-        "categoryCount": 48,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "🌪️暴风影音"
-      ],
-      "attempts": [
-        {
-          "name": "🌪️暴风影音",
-          "url": "https://app.bfzyapi.com/api.php/provide/vod/",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "长安月边关雪",
-          "categoryCount": 49,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "🌪️暴风影音",
-        "url": "https://app.bfzyapi.com/api.php/provide/vod/",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "长安月边关雪",
-        "categoryCount": 49,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "🎏百度┃采集"
-      ],
-      "attempts": [
-        {
-          "name": "🎏百度┃采集",
-          "url": "https://api.apibdzy.com/api.php/provide/vod/?ac=list",
-          "status": "不可用",
-          "error": "HTTP 403"
-        }
-      ],
-      "selected": null
-    },
-    {
-      "names": [
-        "🎶明星┃MV"
-      ],
-      "attempts": [
-        {
-          "name": "🎶明星┃MV",
-          "url": "https://mv.wogg.link/mv/vod",
-          "status": "不可用",
-          "error": "接口未返回 JSON：<html><head><title>Loading...</title></head><body>"
-        }
-      ],
-      "selected": null
-    },
-    {
-      "names": [
-        "🔰金鹰┃影视",
-        "金鹰资源"
-      ],
-      "attempts": [
-        {
-          "name": "🔰金鹰┃影视",
-          "url": "https://jyzyapi.com/provide/vod/",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-          "categoryCount": 44,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "🔰金鹰┃影视",
-        "url": "https://jyzyapi.com/provide/vod/",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-        "categoryCount": 44,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "🍎高清┃2K"
-      ],
-      "attempts": [
-        {
-          "name": "🍎高清┃2K",
-          "url": "https://api.1080zyku.com/inc/apijson.php",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "长安辞心",
-          "categoryCount": 62,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "🍎高清┃2K",
-        "url": "https://api.1080zyku.com/inc/apijson.php",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "长安辞心",
-        "categoryCount": 62,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "🐂红牛┃采集",
-        "红牛资源"
-      ],
-      "attempts": [
-        {
-          "name": "🐂红牛┃采集",
-          "url": "https://www.hongniuzy2.com/api.php/provide/vod/",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-          "categoryCount": 44,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "🐂红牛┃采集",
-        "url": "https://www.hongniuzy2.com/api.php/provide/vod/",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-        "categoryCount": 44,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "极速资源",
-        "🎀极速┃采集"
-      ],
-      "attempts": [
-        {
-          "name": "极速资源",
-          "url": "https://jszyapi.com/api.php/provide/vod",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-          "categoryCount": 48,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "极速资源",
-        "url": "https://jszyapi.com/api.php/provide/vod",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-        "categoryCount": 48,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "🍚玛丽┃秒播"
-      ],
-      "attempts": [
-        {
-          "name": "🍚玛丽┃秒播",
-          "url": "https://360zy.com/api.php/provide/vod",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "冬隅手记：屿见清欢胜长安",
-          "categoryCount": 51,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "🍚玛丽┃秒播",
-        "url": "https://360zy.com/api.php/provide/vod",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "冬隅手记：屿见清欢胜长安",
-        "categoryCount": 51,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "🥣爱坤┃影视"
-      ],
-      "attempts": [
-        {
-          "name": "🥣爱坤┃影视",
-          "url": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "李太白下凡记：长安篇",
-          "categoryCount": 53,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "🥣爱坤┃影视",
-        "url": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "李太白下凡记：长安篇",
-        "categoryCount": 53,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "🥘微吧┃影视"
-      ],
-      "attempts": [
-        {
-          "name": "🥘微吧┃影视",
-          "url": "https://cjhwba.com/api.php/provide/vod/?ac=list",
-          "status": "不可用",
-          "error": "接口未返回 JSON：<!DOCTYPE html><html lang=\"zh-CN\"><head><meta char"
-        }
-      ],
-      "selected": null
-    },
-    {
-      "names": [
-        "🆕非凡┃资源"
-      ],
-      "attempts": [
-        {
-          "name": "🆕非凡┃资源",
-          "url": "http://cj.ffzyapi.com/api.php/provide/vod/",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "长安女子录",
-          "categoryCount": 31,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "🆕非凡┃资源",
-        "url": "http://cj.ffzyapi.com/api.php/provide/vod/",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "长安女子录",
-        "categoryCount": 31,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "🔃量子┃资源"
-      ],
-      "attempts": [
-        {
-          "name": "🔃量子┃资源",
-          "url": "http://cj.lziapi.com/api.php/provide/vod/",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "长安月边关雪",
-          "categoryCount": 40,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "🔃量子┃资源",
-        "url": "http://cj.lziapi.com/api.php/provide/vod/",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "长安月边关雪",
-        "categoryCount": 40,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "🎊索尼┃资源",
-        "索尼资源"
-      ],
-      "attempts": [
-        {
-          "name": "🎊索尼┃资源",
-          "url": "https://suoniapi.com/api.php/provide/vod/from/snm3u8/",
-          "status": "不可用",
-          "error": "接口未返回 JSON：暂不支持搜索"
-        },
-        {
-          "name": "索尼资源",
-          "url": "https://suoniapi.com/api.php/provide/vod/from/snm3u8/at/json",
-          "status": "不可用",
-          "error": "接口未返回 JSON：暂不支持搜索"
-        }
-      ],
-      "selected": null
-    },
-    {
-      "names": [
-        "🚄快车┃影视"
-      ],
-      "attempts": [
-        {
-          "name": "🚄快车┃影视",
-          "url": "https://caiji.kczyapi.com/api.php/provide/vod/",
-          "status": "不可用",
-          "error": "fetch failed"
-        }
-      ],
-      "selected": null
-    },
-    {
-      "names": [
-        "🔮星空┃影视"
-      ],
-      "attempts": [
-        {
-          "name": "🔮星空┃影视",
-          "url": "https://api.tiankongapi.com/api.php/provide/vod/",
-          "status": "不可用",
-          "error": "接口未返回 JSON：<!DOCTYPE html> <html lang=\"x-default\"> <head> "
-        }
-      ],
-      "selected": null
-    },
-    {
-      "names": [
         "巨量资源"
       ],
       "attempts": [
@@ -673,29 +79,13 @@
           "url": "https://api.juliang.live/api/provide/vod/at/json/",
           "status": "不可用",
           "error": "详情接口未返回影片"
-        }
-      ],
-      "selected": null
-    },
-    {
-      "names": [
-        "巨量资源"
-      ],
-      "attempts": [
+        },
         {
           "name": "巨量资源",
           "url": "https://api.juliang.live/api/provide/vod/from/jlm3u8/at/json/",
           "status": "不可用",
           "error": "详情接口未返回影片"
-        }
-      ],
-      "selected": null
-    },
-    {
-      "names": [
-        "巨量资源"
-      ],
-      "attempts": [
+        },
         {
           "name": "巨量资源",
           "url": "https://api.juliang.live/api/provide/vod/from/jlplayer/at/json/",
@@ -736,64 +126,6 @@
     },
     {
       "names": [
-        "芒果资源"
-      ],
-      "attempts": [
-        {
-          "name": "芒果资源",
-          "url": "https://caiji.mgzyapi.com/api.php/provide/vod/from/mgtv/at/json/",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "星辰长安",
-          "categoryCount": 55,
-          "adultCategoryCount": 2,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "芒果资源",
-        "url": "https://caiji.mgzyapi.com/api.php/provide/vod/from/mgtv/at/json/",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "星辰长安",
-        "categoryCount": 55,
-        "adultCategoryCount": 2,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "芒果资源"
-      ],
-      "attempts": [
-        {
-          "name": "芒果资源",
-          "url": "https://caiji.mgzyapi.com/api.php/provide/vod/from/m3u8/at/json/",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "星辰长安",
-          "categoryCount": 55,
-          "adultCategoryCount": 2,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "芒果资源",
-        "url": "https://caiji.mgzyapi.com/api.php/provide/vod/from/m3u8/at/json/",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "星辰长安",
-        "categoryCount": 55,
-        "adultCategoryCount": 2,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
         "吉吉资源"
       ],
       "attempts": [
@@ -812,64 +144,6 @@
       "selected": {
         "name": "吉吉资源",
         "url": "http://caiji.jjzyapi.com/api.php/provide/vod/at/json/",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "李太白下凡记：长安篇动态漫",
-        "categoryCount": 33,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "吉吉资源"
-      ],
-      "attempts": [
-        {
-          "name": "吉吉资源",
-          "url": "http://caiji.jjzyapi.com/api.php/provide/vod/from/jjzy/at/json/",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "李太白下凡记：长安篇动态漫",
-          "categoryCount": 33,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "吉吉资源",
-        "url": "http://caiji.jjzyapi.com/api.php/provide/vod/from/jjzy/at/json/",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "李太白下凡记：长安篇动态漫",
-        "categoryCount": 33,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "吉吉资源"
-      ],
-      "attempts": [
-        {
-          "name": "吉吉资源",
-          "url": "http://caiji.jjzyapi.com/api.php/provide/vod/from/jjm3u8/at/json/",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "李太白下凡记：长安篇动态漫",
-          "categoryCount": 33,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "吉吉资源",
-        "url": "http://caiji.jjzyapi.com/api.php/provide/vod/from/jjm3u8/at/json/",
         "status": "可用",
         "error": "",
         "searchCount": 20,
@@ -913,64 +187,6 @@
       "selected": {
         "name": "厂长资源",
         "url": "https://api.changzhang.tv/api.php/provide/vod/",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "李太白下凡记：长安篇",
-        "categoryCount": 43,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "厂长资源"
-      ],
-      "attempts": [
-        {
-          "name": "厂长资源",
-          "url": "https://api.changzhang.tv/api.php/provide/vod/from/changzhang/",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "李太白下凡记：长安篇",
-          "categoryCount": 43,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "厂长资源",
-        "url": "https://api.changzhang.tv/api.php/provide/vod/from/changzhang/",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "李太白下凡记：长安篇",
-        "categoryCount": 43,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "厂长资源"
-      ],
-      "attempts": [
-        {
-          "name": "厂长资源",
-          "url": "https://api.changzhang.tv/api.php/provide/vod/from/changzhangm3u8/",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "李太白下凡记：长安篇",
-          "categoryCount": 43,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "厂长资源",
-        "url": "https://api.changzhang.tv/api.php/provide/vod/from/changzhangm3u8/",
         "status": "可用",
         "error": "",
         "searchCount": 20,
@@ -1080,35 +296,6 @@
     },
     {
       "names": [
-        "360资源"
-      ],
-      "attempts": [
-        {
-          "name": "360资源",
-          "url": "https://360zyzz.com/api.php/provide/vod/from/360m3u8/at/json",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "冬隅手记：屿见清欢胜长安",
-          "categoryCount": 51,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "360资源",
-        "url": "https://360zyzz.com/api.php/provide/vod/from/360m3u8/at/json",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "冬隅手记：屿见清欢胜长安",
-        "categoryCount": 51,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
         "最大资源"
       ],
       "attempts": [
@@ -1117,6 +304,12 @@
           "url": "https://api.zuidapi.com/api.php/provide/vod/from/zuidam3u8/",
           "status": "不可用",
           "error": "搜索结果未匹配关键词"
+        },
+        {
+          "name": "最大资源",
+          "url": "https://api.zuidapi.com/api.php/provide/vod/from/http/at/json/",
+          "status": "不可用",
+          "error": "关键词“长安”没有搜索结果"
         },
         {
           "name": "最大资源",
@@ -1129,40 +322,18 @@
     },
     {
       "names": [
-        "最大资源"
-      ],
-      "attempts": [
-        {
-          "name": "最大资源",
-          "url": "https://api.zuidapi.com/api.php/provide/vod/from/http/at/json/",
-          "status": "不可用",
-          "error": "关键词“长安”没有搜索结果"
-        }
-      ],
-      "selected": null
-    },
-    {
-      "names": [
-        "ok资源站"
-      ],
-      "attempts": [
-        {
-          "name": "ok资源站",
-          "url": "http://api.okzyw.net/api.php/provide/vod/from/okm3u8/at/json",
-          "status": "不可用",
-          "error": "接口未返回 JSON：暂不支持搜索"
-        }
-      ],
-      "selected": null
-    },
-    {
-      "names": [
         "ok资源站"
       ],
       "attempts": [
         {
           "name": "ok资源站",
           "url": "https://api.okzyw.net/api.php/provide/vod/",
+          "status": "不可用",
+          "error": "接口未返回 JSON：暂不支持搜索"
+        },
+        {
+          "name": "ok资源站",
+          "url": "http://api.okzyw.net/api.php/provide/vod/from/okm3u8/at/json",
           "status": "不可用",
           "error": "接口未返回 JSON：暂不支持搜索"
         }
@@ -1200,84 +371,18 @@
     },
     {
       "names": [
-        "西瓜资源"
-      ],
-      "attempts": [
-        {
-          "name": "西瓜资源",
-          "url": "https://caiji.xgzyapi.com/api.php/provide/vod/from/xigua/at/json/",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "长安女子鉴",
-          "categoryCount": 43,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "西瓜资源",
-        "url": "https://caiji.xgzyapi.com/api.php/provide/vod/from/xigua/at/json/",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "长安女子鉴",
-        "categoryCount": 43,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "西瓜资源"
-      ],
-      "attempts": [
-        {
-          "name": "西瓜资源",
-          "url": "https://caiji.xgzyapi.com/api.php/provide/vod/from/xiguam3u8/at/json/",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "长安女子鉴",
-          "categoryCount": 43,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "西瓜资源",
-        "url": "https://caiji.xgzyapi.com/api.php/provide/vod/from/xiguam3u8/at/json/",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "长安女子鉴",
-        "categoryCount": 43,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "无水印资源"
-      ],
-      "attempts": [
-        {
-          "name": "无水印资源",
-          "url": "https://api.wsyzy.net/api.php/provide/vod/from/wsym3u8/at/json",
-          "status": "不可用",
-          "error": "接口未返回 JSON：暂不支持搜索"
-        }
-      ],
-      "selected": null
-    },
-    {
-      "names": [
         "无水印资源"
       ],
       "attempts": [
         {
           "name": "无水印资源",
           "url": "https://api.wsyzy.net/api.php/provide/vod/",
+          "status": "不可用",
+          "error": "接口未返回 JSON：暂不支持搜索"
+        },
+        {
+          "name": "无水印资源",
+          "url": "https://api.wsyzy.net/api.php/provide/vod/from/wsym3u8/at/json",
           "status": "不可用",
           "error": "接口未返回 JSON：暂不支持搜索"
         }
@@ -1304,64 +409,6 @@
       "selected": {
         "name": "非凡资源",
         "url": "http://api.ffzyapi.com/api.php/provide/vod/at/json/",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "长安女子录",
-        "categoryCount": 31,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "非凡资源"
-      ],
-      "attempts": [
-        {
-          "name": "非凡资源",
-          "url": "http://api.ffzyapi.com/api.php/provide/vod/from/feifan/at/json/",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "长安女子录",
-          "categoryCount": 31,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "非凡资源",
-        "url": "http://api.ffzyapi.com/api.php/provide/vod/from/feifan/at/json/",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "长安女子录",
-        "categoryCount": 31,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "非凡资源"
-      ],
-      "attempts": [
-        {
-          "name": "非凡资源",
-          "url": "http://api.ffzyapi.com/api.php/provide/vod/from/ffm3u8/at/json/",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "长安女子录",
-          "categoryCount": 31,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "非凡资源",
-        "url": "http://api.ffzyapi.com/api.php/provide/vod/from/ffm3u8/at/json/",
         "status": "可用",
         "error": "",
         "searchCount": 20,
@@ -1421,6 +468,12 @@
       "attempts": [
         {
           "name": "鸭鸭资源",
+          "url": "https://cj.yayazy.net/api.php/provide/vod/",
+          "status": "不可用",
+          "error": "接口未返回 JSON：暂不支持搜索"
+        },
+        {
+          "name": "鸭鸭资源",
           "url": "https://cj.yayazy.net/api.php/provide/vod/from/yym3u8/at/json",
           "status": "不可用",
           "error": "接口未返回 JSON：暂不支持搜索"
@@ -1435,35 +488,13 @@
       "attempts": [
         {
           "name": "鸭鸭资源",
-          "url": "https://cj.yayazy.net/api.php/provide/vod/",
+          "url": "https://cj2.yayazy.net/api.php/provide/vod/",
           "status": "不可用",
-          "error": "接口未返回 JSON：暂不支持搜索"
-        }
-      ],
-      "selected": null
-    },
-    {
-      "names": [
-        "鸭鸭资源"
-      ],
-      "attempts": [
+          "error": "fetch failed"
+        },
         {
           "name": "鸭鸭资源",
           "url": "https://cj2.yayazy.net/api.php/provide/vod/from/yym3u8/at/json",
-          "status": "不可用",
-          "error": "fetch failed"
-        }
-      ],
-      "selected": null
-    },
-    {
-      "names": [
-        "鸭鸭资源"
-      ],
-      "attempts": [
-        {
-          "name": "鸭鸭资源",
-          "url": "https://cj2.yayazy.net/api.php/provide/vod/",
           "status": "不可用",
           "error": "fetch failed"
         }
@@ -1501,55 +532,18 @@
     },
     {
       "names": [
-        "猫眼资源"
-      ],
-      "attempts": [
-        {
-          "name": "猫眼资源",
-          "url": "https://api.maoyanapi.top/api.php/provide/vod/from/mym3u8/at/json",
-          "status": "可用",
-          "error": "",
-          "searchCount": 26,
-          "exampleTitle": "长安女子鉴",
-          "categoryCount": 53,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "猫眼资源",
-        "url": "https://api.maoyanapi.top/api.php/provide/vod/from/mym3u8/at/json",
-        "status": "可用",
-        "error": "",
-        "searchCount": 26,
-        "exampleTitle": "长安女子鉴",
-        "categoryCount": 53,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "优质资源站"
-      ],
-      "attempts": [
-        {
-          "name": "优质资源站",
-          "url": "https://api.yyzy-tv.vip/inc/ldg_api_all.php",
-          "status": "不可用",
-          "error": "接口未返回 JSON：<?xml version=\"1.0\" encoding=\"utf-8\"?><rss version"
-        }
-      ],
-      "selected": null
-    },
-    {
-      "names": [
         "优质资源站"
       ],
       "attempts": [
         {
           "name": "优质资源站",
           "url": "https://api.yyzy-tv.vip/inc/ldg_api.php",
+          "status": "不可用",
+          "error": "接口未返回 JSON：<?xml version=\"1.0\" encoding=\"utf-8\"?><rss version"
+        },
+        {
+          "name": "优质资源站",
+          "url": "https://api.yyzy-tv.vip/inc/ldg_api_all.php",
           "status": "不可用",
           "error": "接口未返回 JSON：<?xml version=\"1.0\" encoding=\"utf-8\"?><rss version"
         }
@@ -1616,35 +610,6 @@
     },
     {
       "names": [
-        "虎牙资源"
-      ],
-      "attempts": [
-        {
-          "name": "虎牙资源",
-          "url": "https://www.huyaapi.com/api.php/provide/vod/from/hyyun/at/json",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-          "categoryCount": 44,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "虎牙资源",
-        "url": "https://www.huyaapi.com/api.php/provide/vod/from/hyyun/at/json",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-        "categoryCount": 44,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
         "iKun资源"
       ],
       "attempts": [
@@ -1694,71 +659,31 @@
           "url": "http://www.qilinzyz.com/api.php/provide/vod/",
           "status": "不可用",
           "error": "接口未返回 JSON：IP未授权或已到期，请到vip.qilinzyz.com查看。"
-        }
-      ],
-      "selected": null
-    },
-    {
-      "names": [
-        "麒麟资源"
-      ],
-      "attempts": [
+        },
         {
           "name": "麒麟资源",
           "url": "https://www.qilinzyz.com/api.php/provide/vod/from/qq/",
           "status": "不可用",
           "error": "接口未返回 JSON：IP未授权或已到期，请到vip.qilinzyz.com查看。"
-        }
-      ],
-      "selected": null
-    },
-    {
-      "names": [
-        "麒麟资源"
-      ],
-      "attempts": [
+        },
         {
           "name": "麒麟资源",
           "url": "https://www.qilinzyz.com/api.php/provide/vod/from/qiyi/",
           "status": "不可用",
           "error": "接口未返回 JSON：IP未授权或已到期，请到vip.qilinzyz.com查看。"
-        }
-      ],
-      "selected": null
-    },
-    {
-      "names": [
-        "麒麟资源"
-      ],
-      "attempts": [
-        {
-          "name": "麒麟资源",
-          "url": "https://www.qilinzyz.com/api.php/provide/vod/from/youku/",
-          "status": "不可用",
-          "error": "接口未返回 JSON：IP未授权或已到期，请到vip.qilinzyz.com查看。"
-        }
-      ],
-      "selected": null
-    },
-    {
-      "names": [
-        "麒麟资源"
-      ],
-      "attempts": [
+        },
         {
           "name": "麒麟资源",
           "url": "https://www.qilinzyz.com/api.php/provide/vod/from/mgtv/",
           "status": "不可用",
           "error": "接口未返回 JSON：IP未授权或已到期，请到vip.qilinzyz.com查看。"
-        }
-      ],
-      "selected": null
-    },
-    {
-      "names": [
-        "麒麟资源"
-      ],
-      "attempts": [
+        },
+        {
+          "name": "麒麟资源",
+          "url": "https://www.qilinzyz.com/api.php/provide/vod/from/youku/",
+          "status": "不可用",
+          "error": "接口未返回 JSON：IP未授权或已到期，请到vip.qilinzyz.com查看。"
+        },
         {
           "name": "麒麟资源",
           "url": "https://www.qilinzyz.com/api.php/provide/vod/from/bilibili/",
@@ -1770,32 +695,23 @@
     },
     {
       "names": [
-        "极速资源"
+        "索尼资源"
       ],
       "attempts": [
         {
-          "name": "极速资源",
-          "url": "https://jszyapi.com/api.php/provide/vod/from/jsyun/at/json",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-          "categoryCount": 48,
-          "adultCategoryCount": 1,
-          "isAdult": false
+          "name": "索尼资源",
+          "url": "https://suoniapi.com/api.php/provide/vod/",
+          "status": "不可用",
+          "error": "接口未返回 JSON：暂不支持搜索"
+        },
+        {
+          "name": "索尼资源",
+          "url": "https://suoniapi.com/api.php/provide/vod/from/snm3u8/at/json",
+          "status": "不可用",
+          "error": "接口未返回 JSON：暂不支持搜索"
         }
       ],
-      "selected": {
-        "name": "极速资源",
-        "url": "https://jszyapi.com/api.php/provide/vod/from/jsyun/at/json",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-        "categoryCount": 48,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
+      "selected": null
     },
     {
       "names": [
@@ -1804,7 +720,7 @@
       "attempts": [
         {
           "name": "极速资源",
-          "url": "https://jszyapi.com/api.php/provide/vod/from/jsm3u8/at/json",
+          "url": "https://jszyapi.com/api.php/provide/vod",
           "status": "可用",
           "error": "",
           "searchCount": 20,
@@ -1816,7 +732,7 @@
       ],
       "selected": {
         "name": "极速资源",
-        "url": "https://jszyapi.com/api.php/provide/vod/from/jsm3u8/at/json",
+        "url": "https://jszyapi.com/api.php/provide/vod",
         "status": "可用",
         "error": "",
         "searchCount": 20,
@@ -1862,7 +778,7 @@
       "attempts": [
         {
           "name": "豪华资源",
-          "url": "https://hhzyapi.com/api.php/provide/vod/from/hhyun/at/json",
+          "url": "https://hhzyapi.com/api.php/provide/vod",
           "status": "可用",
           "error": "",
           "searchCount": 20,
@@ -1874,36 +790,7 @@
       ],
       "selected": {
         "name": "豪华资源",
-        "url": "https://hhzyapi.com/api.php/provide/vod/from/hhyun/at/json",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-        "categoryCount": 48,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "豪华资源"
-      ],
-      "attempts": [
-        {
-          "name": "豪华资源",
-          "url": "https://hhzyapi.com/api.php/provide/vod/from/hhm3u8/at/json",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-          "categoryCount": 48,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "豪华资源",
-        "url": "https://hhzyapi.com/api.php/provide/vod/from/hhm3u8/at/json",
+        "url": "https://hhzyapi.com/api.php/provide/vod",
         "status": "可用",
         "error": "",
         "searchCount": 20,
@@ -1964,151 +851,6 @@
     },
     {
       "names": [
-        "速播资源"
-      ],
-      "attempts": [
-        {
-          "name": "速播资源",
-          "url": "https://subocj.com/api.php/provide/vod/from/subyun/at/json",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-          "categoryCount": 44,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "速播资源",
-        "url": "https://subocj.com/api.php/provide/vod/from/subyun/at/json",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-        "categoryCount": 44,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "速播资源"
-      ],
-      "attempts": [
-        {
-          "name": "速播资源",
-          "url": "https://subocj.com/api.php/provide/vod/from/subm3u8/at/json",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-          "categoryCount": 44,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "速播资源",
-        "url": "https://subocj.com/api.php/provide/vod/from/subm3u8/at/json",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-        "categoryCount": 44,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "新浪资源"
-      ],
-      "attempts": [
-        {
-          "name": "新浪资源",
-          "url": "https://api.xinlangapi.com/xinlangapi.php/provide/vod/at/json/",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "李太白下凡记：长安篇 动态漫画 第1季",
-          "categoryCount": 48,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "新浪资源",
-        "url": "https://api.xinlangapi.com/xinlangapi.php/provide/vod/at/json/",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "李太白下凡记：长安篇 动态漫画 第1季",
-        "categoryCount": 48,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "新浪资源"
-      ],
-      "attempts": [
-        {
-          "name": "新浪资源",
-          "url": "https://api.xinlangapi.com/xinlangapi.php/provide/vod/from/xlyun/at/json/",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "李太白下凡记：长安篇 动态漫画 第1季",
-          "categoryCount": 48,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "新浪资源",
-        "url": "https://api.xinlangapi.com/xinlangapi.php/provide/vod/from/xlyun/at/json/",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "李太白下凡记：长安篇 动态漫画 第1季",
-        "categoryCount": 48,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "新浪资源"
-      ],
-      "attempts": [
-        {
-          "name": "新浪资源",
-          "url": "https://api.xinlangapi.com/xinlangapi.php/provide/vod/from/xlm3u8/",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "李太白下凡记：长安篇 动态漫画 第1季",
-          "categoryCount": 48,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "新浪资源",
-        "url": "https://api.xinlangapi.com/xinlangapi.php/provide/vod/from/xlm3u8/",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "李太白下凡记：长安篇 动态漫画 第1季",
-        "categoryCount": 48,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
         "新浪资源"
       ],
       "attempts": [
@@ -2132,93 +874,6 @@
         "searchCount": 20,
         "exampleTitle": "李太白下凡记：长安篇 动态漫画 第1季",
         "categoryCount": 48,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "光速资源"
-      ],
-      "attempts": [
-        {
-          "name": "光速资源",
-          "url": "https://api.guangsuapi.com/api.php/provide/vod/at/json/",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-          "categoryCount": 44,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "光速资源",
-        "url": "https://api.guangsuapi.com/api.php/provide/vod/at/json/",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-        "categoryCount": 44,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "光速资源"
-      ],
-      "attempts": [
-        {
-          "name": "光速资源",
-          "url": "https://api.guangsuapi.com/api.php/provide/vod/from/gsyun/at/json/",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-          "categoryCount": 44,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "光速资源",
-        "url": "https://api.guangsuapi.com/api.php/provide/vod/from/gsyun/at/json/",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-        "categoryCount": 44,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "光速资源"
-      ],
-      "attempts": [
-        {
-          "name": "光速资源",
-          "url": "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8/",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-          "categoryCount": 44,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "光速资源",
-        "url": "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8/",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-        "categoryCount": 44,
         "adultCategoryCount": 1,
         "isAdult": false
       }
@@ -2288,7 +943,7 @@
       "attempts": [
         {
           "name": "红牛资源",
-          "url": "https://www.hongniuzy2.com/api.php/provide/vod/from/hnyun/at/json/",
+          "url": "https://www.hongniuzy2.com/api.php/provide/vod/at/json/",
           "status": "可用",
           "error": "",
           "searchCount": 20,
@@ -2300,94 +955,7 @@
       ],
       "selected": {
         "name": "红牛资源",
-        "url": "https://www.hongniuzy2.com/api.php/provide/vod/from/hnyun/at/json/",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-        "categoryCount": 44,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "红牛资源"
-      ],
-      "attempts": [
-        {
-          "name": "红牛资源",
-          "url": "https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8/at/json/",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-          "categoryCount": 44,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "红牛资源",
-        "url": "https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8/at/json/",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-        "categoryCount": 44,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "红牛资源"
-      ],
-      "attempts": [
-        {
-          "name": "红牛资源",
-          "url": "https://www.hongniuzy2.com/api.php/provide/vod/at/josn/",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-          "categoryCount": 44,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "红牛资源",
-        "url": "https://www.hongniuzy2.com/api.php/provide/vod/at/josn/",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-        "categoryCount": 44,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "红牛资源"
-      ],
-      "attempts": [
-        {
-          "name": "红牛资源",
-          "url": "https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8/at/josn/",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-          "categoryCount": 44,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "红牛资源",
-        "url": "https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8/at/josn/",
+        "url": "https://www.hongniuzy2.com/api.php/provide/vod/at/json/",
         "status": "可用",
         "error": "",
         "searchCount": 20,
@@ -2417,64 +985,6 @@
       "selected": {
         "name": "红牛资源",
         "url": "https://www.hongniuzy3.com/api.php/provide/vod/at/json/",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-        "categoryCount": 44,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "红牛资源"
-      ],
-      "attempts": [
-        {
-          "name": "红牛资源",
-          "url": "https://www.hongniuzy3.com/api.php/provide/vod/from/hnyun/at/json/",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-          "categoryCount": 44,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "红牛资源",
-        "url": "https://www.hongniuzy3.com/api.php/provide/vod/from/hnyun/at/json/",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-        "categoryCount": 44,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "红牛资源"
-      ],
-      "attempts": [
-        {
-          "name": "红牛资源",
-          "url": "https://www.hongniuzy3.com/api.php/provide/vod/from/hnm3u8/at/json/",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-          "categoryCount": 44,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "红牛资源",
-        "url": "https://www.hongniuzy3.com/api.php/provide/vod/from/hnm3u8/at/json/",
         "status": "可用",
         "error": "",
         "searchCount": 20,
@@ -2520,7 +1030,7 @@
       "attempts": [
         {
           "name": "金鹰资源",
-          "url": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/json",
+          "url": "https://jyzyapi.com/provide/vod/at/json/",
           "status": "可用",
           "error": "",
           "searchCount": 20,
@@ -2532,36 +1042,7 @@
       ],
       "selected": {
         "name": "金鹰资源",
-        "url": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/json",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-        "categoryCount": 44,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
-    },
-    {
-      "names": [
-        "金鹰资源"
-      ],
-      "attempts": [
-        {
-          "name": "金鹰资源",
-          "url": "https://jyzyapi.com/provide/vod/from/jinyingyun/at/json",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "李太白下凡记：长安篇 动态漫画 第一季",
-          "categoryCount": 44,
-          "adultCategoryCount": 1,
-          "isAdult": false
-        }
-      ],
-      "selected": {
-        "name": "金鹰资源",
-        "url": "https://jyzyapi.com/provide/vod/from/jinyingyun/at/json",
+        "url": "https://jyzyapi.com/provide/vod/at/json/",
         "status": "可用",
         "error": "",
         "searchCount": 20,

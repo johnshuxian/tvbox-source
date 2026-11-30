@@ -20,8 +20,9 @@ test("只提取影视分类详情中的 VOD 接口，并转换 XML 地址", () =
   ]);
 });
 
-test("仅合并 TVBox CMS 和指定的 XPTV 规则，规则订阅失败时保留旧结果", async () => {
+test("同域名优先综合接口，失败时尝试备用；规则订阅失败时保留旧结果", async () => {
   const dir = await mkdtemp(path.join(tmpdir(), "yingchuang-test-"));
+  let failGeneral = false;
   const server = createServer((request, response) => {
     const url = new URL(request.url, "http://localhost");
     response.setHeader("content-type", "application/json");
@@ -32,6 +33,7 @@ test("仅合并 TVBox CMS 和指定的 XPTV 规则，规则订阅失败时保留
     } else if (url.pathname === "/sites/1.html") {
       response.end(`<article id="site-detail">${base}/api.php/provide/vod/at/xml/</article>`);
     } else if (url.pathname === "/cms" || url.pathname.startsWith("/api.php/provide/vod")) {
+      if (failGeneral && !url.pathname.includes("/from/")) return response.writeHead(503).end();
       response.end(JSON.stringify(url.searchParams.has("ac")
         ? { list: [{ vod_id: 1, vod_name: "长安", vod_play_url: "第一集$https://example.com/video.m3u8" }] }
         : { class: [{ type_name: "电影" }] }));
@@ -54,16 +56,21 @@ test("仅合并 TVBox CMS 和指定的 XPTV 规则，规则订阅失败时保留
   });
   try {
     await writeFile(input, JSON.stringify({ sites: [
-      { name: "CMS", type: 1, api: `${base}/cms` },
+      { name: "CMS 备用", type: 1, api: `${base}/api.php/provide/vod/from/line` },
       { name: "不兼容的 TVBox 规则", type: 3, ext: `${base}/tvbox.js` },
     ] }));
     assert.equal(await run(), 0);
     const result = JSON.parse(await readFile(output, "utf8"));
     assert.deepEqual(result.sources, [
-      { name: "CMS", url: `${base}/cms`, isAdult: false },
       { name: "导航站", url: `${base}/api.php/provide/vod/at/json/`, isAdult: false },
     ]);
     assert.deepEqual(result.sites.map((site) => site.name), ["XPTV"]);
+    failGeneral = true;
+    assert.equal(await run(), 0);
+    const fallback = JSON.parse(await readFile(output, "utf8"));
+    assert.deepEqual(fallback.sources, [
+      { name: "CMS 备用", url: `${base}/api.php/provide/vod/from/line`, isAdult: false },
+    ]);
     const before = await readFile(output, "utf8");
     server.removeAllListeners("request");
     server.on("request", (_req, res) => res.writeHead(503).end());

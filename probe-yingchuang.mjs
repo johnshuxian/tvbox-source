@@ -125,15 +125,6 @@ async function loadConfig(entry) {
   return { ...entry, error: errors.join(" | ") };
 }
 
-function sourceKey(address) {
-  const url = new URL(address);
-  for (const key of ["ac", "wd", "ids", "pg"]) url.searchParams.delete(key);
-  if (url.searchParams.get("at")?.toLowerCase() === "json") url.searchParams.delete("at");
-  // XML 转成的 /at/json 与同接口默认 JSON 地址属于同一线路。
-  const normalizedPath = url.pathname.replace(/\/at\/json\/?$/i, "").split("/").filter(Boolean).join("/");
-  return `${url.host.toLowerCase()}/${normalizedPath}?${url.searchParams.toString()}`;
-}
-
 async function requestVodJson(address) {
   const body = (await readBytes(address, 12000)).toString("utf8");
   try {
@@ -295,8 +286,10 @@ while (queue.length) {
       let key;
       let host;
       try {
-        key = sourceKey(site.api);
-        host = new URL(site.api).host;
+        const url = new URL(site.api);
+        host = url.host;
+        // 同域名的接口、协议和端口视为同一资源站；www 与主域名合并。
+        key = url.hostname.toLowerCase().replace(/^www\./, "");
       } catch {
         continue;
       }
@@ -323,9 +316,11 @@ for (let offset = 0; offset < groups.length; offset += 6) {
   const batch = groups.slice(offset, offset + 6);
   const checked = await Promise.all(
     batch.map(async (variants) => {
-      // 同一接口可能同时列出 HTTP、HTTPS 或带 ac=list 的地址，优先验证 HTTPS 简洁地址。
+      // 优先综合接口；只有失败时才尝试同域名的指定线路。
       variants.sort(
         (a, b) =>
+          Number(/\/from\//i.test(new URL(a.api).pathname)) -
+            Number(/\/from\//i.test(new URL(b.api).pathname)) ||
           Number(b.api.startsWith("https:")) -
             Number(a.api.startsWith("https:")) || a.api.length - b.api.length,
       );
@@ -370,7 +365,7 @@ await fs.writeFile(
         configs: configs.length,
         parsedConfigs: configs.filter((item) => !item.error).length,
         directEntries,
-        uniqueEndpoints: groups.length,
+        uniqueDomains: groups.length,
         ruleEntries,
         usable: sources.length,
       },
