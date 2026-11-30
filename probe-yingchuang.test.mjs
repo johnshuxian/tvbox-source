@@ -7,13 +7,13 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-test("混合 CMS 与影窗规则，且探测全失败时保留旧订阅", async () => {
+test("仅合并 TVBox CMS 和指定的 XPTV 规则，规则订阅失败时保留旧结果", async () => {
   const dir = await mkdtemp(path.join(tmpdir(), "yingchuang-test-"));
   const server = createServer((request, response) => {
     const url = new URL(request.url, "http://localhost");
     response.setHeader("content-type", "application/json");
     if (url.pathname === "/base") {
-      response.end(JSON.stringify({ sources: [{ name: "CMS", url: `${base}/cms` }], sites: [{ name: "XPTV", type: 3, ext: `${base}/rule.js` }] }));
+      response.end(JSON.stringify({ sites: [{ name: "XPTV", type: 3, ext: `${base}/rule.js` }] }));
     } else if (url.pathname === "/cms") {
       response.end(JSON.stringify(url.searchParams.has("ac")
         ? { list: [{ vod_id: 1, vod_name: "长安", vod_play_url: "第一集$https://example.com/video.m3u8" }] }
@@ -29,14 +29,17 @@ test("混合 CMS 与影窗规则，且探测全失败时保留旧订阅", async 
   const output = path.join(dir, "vod.json");
   const run = () => new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [script, input, output], {
-      env: { ...process.env, YINGCHUANG_BASE_SUBSCRIPTION: `${base}/base` },
+      env: { ...process.env, YINGCHUANG_XPTV_SUBSCRIPTION: `${base}/base` },
       stdio: "ignore",
     });
     child.on("error", reject);
     child.on("close", resolve);
   });
   try {
-    await writeFile(input, JSON.stringify({ sites: [{ name: "不兼容的 TVBox 规则", type: 3, ext: `${base}/tvbox.js` }] }));
+    await writeFile(input, JSON.stringify({ sites: [
+      { name: "CMS", type: 1, api: `${base}/cms` },
+      { name: "不兼容的 TVBox 规则", type: 3, ext: `${base}/tvbox.js` },
+    ] }));
     assert.equal(await run(), 0);
     const result = JSON.parse(await readFile(output, "utf8"));
     assert.deepEqual(result.sources, [{ name: "CMS", url: `${base}/cms`, isAdult: false }]);

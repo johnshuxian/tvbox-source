@@ -215,10 +215,10 @@ async function probe(candidate) {
   return result;
 }
 
-// 保留影窗原有的 CMS 订阅作为候选，避免上游 TVBox 配置只包含 JAR 规则时丢失已有来源。
+// TVBox 配置只提取 CMS，XPTV 规则单独从明确指定的订阅获取。
 const queue = [
   { name: "TVBox 候选", url: subscriptionUrl, depth: 0 },
-  { name: "影窗原订阅", url: process.env.YINGCHUANG_BASE_SUBSCRIPTION || "https://raw.githubusercontent.com/johnshuxian/IPTVM3U/refs/heads/master/vod.json", depth: 0 },
+  { name: "XPTV 订阅", url: process.env.YINGCHUANG_XPTV_SUBSCRIPTION || "https://raw.githubusercontent.com/fangkuia/XPTV/refs/heads/main/VOD/XPTV.json", depth: 0 },
 ];
 const visited = new Set();
 const configs = [];
@@ -260,11 +260,12 @@ while (queue.length) {
         }
       }
     }
-    if (config.name === "影窗原订阅" && Array.isArray(config.data.sites)) {
-      // 只有现有影窗订阅明确提供的 XPTV 规则可保留；TVBox 的 type 3 不一定兼容。
+    if (config.name === "XPTV 订阅" && Array.isArray(config.data.sites)) {
+      // TVBox 的 type 3 不一定兼容，只把指定 XPTV 订阅中的规则作为 XPTV 导入。
       xptvSites = config.data.sites.filter((site) =>
         typeof site?.name === "string" && site.type === 3 && /^https?:\/\//i.test(site.ext || ""),
       );
+      continue;
     }
     const sites = [
       ...(Array.isArray(config.data.sites) ? config.data.sites : []),
@@ -340,15 +341,6 @@ for (let offset = 0; offset < groups.length; offset += 6) {
   );
 }
 
-if (!configs.some((item) => item.name === "影窗原订阅" && !item.error)) {
-  // 原订阅暂时不可访问时，沿用上一次生成的 XPTV 规则。
-  try {
-    xptvSites = JSON.parse(await fs.readFile(outputPath, "utf8")).sites || [];
-  } catch {
-    console.warn("原订阅不可访问，且没有上一次的 XPTV 规则");
-  }
-}
-
 const sources = results
   .filter((item) => item.selected)
   .map((item) => ({
@@ -383,8 +375,8 @@ await fs.writeFile(
   )}\n`,
   "utf8",
 );
-// 全部探测失败可能是执行环境断网；保留上一次成功的订阅，避免自动更新清空源。
-if (!sources.length) throw new Error("没有通过检测的点播源，保留原订阅");
+// 指定的规则订阅不可访问时保留上次结果，避免因网络故障发布缺失的规则。
+if (!xptvSites.length) throw new Error("XPTV 订阅没有可导入的规则，保留上一次结果");
 await fs.writeFile(outputPath, `${JSON.stringify({ sources, sites: xptvSites }, null, 2)}\n`, "utf8");
 console.log(`完成：${sources.length} 条可用点播源 -> ${outputPath}`);
 console.log(`检测详情 -> ${reportPath}`);
