@@ -10,6 +10,8 @@ https://raw.githubusercontent.com/johnshuxian/tvbox-source/main/vod-yingchuang.j
 
 订阅包含 `sources`（从 TVBox 候选配置和[站长资源站影视资源](https://www.zzzypro.com/#term-6)提取的 CMS 直连点播接口）和 `sites`（[XPTV 订阅](https://raw.githubusercontent.com/fangkuia/XPTV/refs/heads/main/VOD/XPTV.json)提供的 JS 规则以及本仓库维护的云播 TV、番茄酱影视、嘀嗒影视及热播之家规则）。Windows、macOS、Android 和 Android TV 支持 XPTV 规则；其他平台的支持情况以影窗说明为准。TVBox 的 JAR、DRPY 等规则不等同于 XPTV 规则，不会被当作影窗规则导入。
 
+网站规则的开发、排查和验证步骤见 [XPTV 规则制作流程](xptv/README.md)。
+
 ## 更新方式
 
 - GitHub Actions 按 `30 22 */3 * *` 定时运行，也可以在 Actions 中手动运行。按 UTC 的月份日期每三天触发，跨月不一定间隔 72 小时。
