@@ -64,7 +64,7 @@ test("同域名优先综合接口，失败时尝试备用；规则订阅失败�
     assert.deepEqual(result.sources, [
       { name: "导航站", url: `${base}/api.php/provide/vod/at/json/`, isAdult: false },
     ]);
-    assert.deepEqual(result.sites.map((site) => site.name), ["XPTV", "云播TV", "番茄酱影视"]);
+    assert.deepEqual(result.sites.map((site) => site.name), ["XPTV", "云播TV", "番茄酱影视", "嘀嗒影视", "热播之家"]);
     assert.equal(result.sites[1].ext, "https://raw.githubusercontent.com/johnshuxian/tvbox-source/main/xptv/yunbo.js");
     assert.equal(result.sites[2].ext, "https://raw.githubusercontent.com/johnshuxian/tvbox-source/main/xptv/fanqe.js");
     failGeneral = true;

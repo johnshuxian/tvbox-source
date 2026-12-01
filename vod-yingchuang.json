@@ -259,6 +259,18 @@
       "type": 3,
       "api": "csp_fanqe",
       "ext": "https://raw.githubusercontent.com/johnshuxian/tvbox-source/main/xptv/fanqe.js"
+    },
+    {
+      "name": "嘀嗒影视",
+      "type": 3,
+      "api": "csp_dida",
+      "ext": "https://raw.githubusercontent.com/johnshuxian/tvbox-source/main/xptv/dida.js"
+    },
+    {
+      "name": "热播之家",
+      "type": 3,
+      "api": "csp_rebo",
+      "ext": "https://raw.githubusercontent.com/johnshuxian/tvbox-source/main/xptv/rebo.js"
     }
   ]
 }
