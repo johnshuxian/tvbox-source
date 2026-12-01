@@ -379,6 +379,14 @@ await fs.writeFile(
 );
 // 指定的规则订阅不可访问时保留上次结果，避免因网络故障发布缺失的规则。
 if (!xptvSites.length) throw new Error("XPTV 订阅没有可导入的规则，保留上一次结果");
+// 本仓库维护的规则始终加入订阅，避免定时更新时被上游清单覆盖。
+const yunbo = {
+  name: "云播TV",
+  type: 3,
+  api: "csp_yunbo",
+  ext: "https://raw.githubusercontent.com/johnshuxian/tvbox-source/main/xptv/yunbo.js",
+};
+if (!xptvSites.some((site) => site.ext === yunbo.ext)) xptvSites.push(yunbo);
 await fs.writeFile(outputPath, `${JSON.stringify({ sources, sites: xptvSites }, null, 2)}\n`, "utf8");
 console.log(`完成：${sources.length} 条可用点播源 -> ${outputPath}`);
 console.log(`检测详情 -> ${reportPath}`);
