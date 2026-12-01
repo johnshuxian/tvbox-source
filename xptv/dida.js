@@ -13,10 +13,12 @@ async function request(url) {
 
 async function getConfig() {
   return JSON.stringify({ title, site, ver: 1, tabs: [
+    { name: '最近更新', ext: { id: 0 } },
     { name: '电影', ext: { id: 1 } },
     { name: '剧集', ext: { id: 2 } },
-    { name: '综艺', ext: { id: 3 } },
+    { name: '纪录片', ext: { id: 3 } },
     { name: '动漫', ext: { id: 4 } },
+    { name: '综艺', ext: { id: 5 } },
   ] });
 }
 
@@ -44,7 +46,13 @@ async function search(input) {
 
 async function getCards(input) {
   const { id, page = 1 } = JSON.parse(input);
-  return JSON.stringify({ list: readCards(await request(`${site}/show/${id}--------${page}---.html`)) });
+  // 站点 /show/ 路径会触发验证，分类首页及其 page 参数可直接浏览。
+  const html = await request(`${site}/type/${id}.html?page=${page}`);
+  const $ = cheerio.load(html);
+  const items = $('.myui-panel-box > .myui-panel_bd > ul.myui-vodlist').first();
+  const pages = $('.myui-page').text().match(/\d+\s*\/\s*(\d+)/);
+  // 无结果时网页会推荐其他影片，只读取当前分类的主列表。
+  return JSON.stringify({ list: readCards($.html(items) || ''), pagecount: pages ? Number(pages[1]) : page });
 }
 
 async function getTracks(input) {

@@ -45,3 +45,22 @@ for (const [file, site, title, thumb] of [
   assert.equal(post.body.vkey, 'ticket');
   assert.equal(post.body.signature, crypto.createHash('md5').update(String(post.body.t)).digest('hex'));
 });
+
+test('嘀嗒分类使用公开分类页面、正确分页并排除无关推荐', async () => {
+  const calls = [];
+  const context = vm.createContext({ createCheerio: () => cheerio, createCryptoJS: () => ({}), $fetch: {
+    get: async url => {
+      calls.push(url);
+      return { status: 200, data: `<div class="myui-panel-box"><div class="myui-panel_bd"><ul class="myui-vodlist">${url.includes('page=2') ? '' : '<li><a class="myui-vodlist__thumb" href="/detail/1.html" title="分类影片"></a></li>'}</ul></div></div><ul class="myui-page"><li>1/1</li></ul><a class="myui-vodlist__thumb" href="/detail/2.html" title="其他推荐"></a>` };
+    },
+  } });
+  vm.runInContext(fs.readFileSync(new URL('./xptv/dida.js', import.meta.url), 'utf8'), context);
+  const config = JSON.parse(await context.getConfig());
+  assert.deepEqual(config.tabs.map(tab => [tab.name, tab.ext.id]), [['最近更新', 0], ['电影', 1], ['剧集', 2], ['纪录片', 3], ['动漫', 4], ['综艺', 5]]);
+  const first = JSON.parse(await context.getCards(JSON.stringify({ id: 5, page: 1 })));
+  assert.equal(calls[0], 'https://www.didahd.xyz/type/5.html?page=1');
+  assert.deepEqual(first.list.map(item => item.vod_name), ['分类影片']);
+  assert.equal(first.pagecount, 1);
+  const next = JSON.parse(await context.getCards(JSON.stringify({ id: 5, page: 2 })));
+  assert.equal(next.list.length, 0);
+});
