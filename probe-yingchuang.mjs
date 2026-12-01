@@ -386,7 +386,15 @@ const yunbo = {
   api: "csp_yunbo",
   ext: "https://raw.githubusercontent.com/johnshuxian/tvbox-source/main/xptv/yunbo.js",
 };
-if (!xptvSites.some((site) => site.ext === yunbo.ext)) xptvSites.push(yunbo);
+const fanqe = {
+  name: "番茄酱影视",
+  type: 3,
+  api: "csp_fanqe",
+  ext: "https://raw.githubusercontent.com/johnshuxian/tvbox-source/main/xptv/fanqe.js",
+};
+for (const localSite of [yunbo, fanqe]) {
+  if (!xptvSites.some((site) => site.ext === localSite.ext)) xptvSites.push(localSite);
+}
 await fs.writeFile(outputPath, `${JSON.stringify({ sources, sites: xptvSites }, null, 2)}\n`, "utf8");
 console.log(`完成：${sources.length} 条可用点播源 -> ${outputPath}`);
 console.log(`检测详情 -> ${reportPath}`);

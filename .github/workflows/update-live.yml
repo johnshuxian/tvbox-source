@@ -24,7 +24,7 @@ jobs:
 
       - run: npm ci --ignore-scripts
 
-      - run: node --test probe-yingchuang.test.mjs
+      - run: node --test probe-yingchuang.test.mjs xptv-fanqe.test.mjs
 
       - name: 更新播放源(国内点播/直播各5个, 海外各5个)
         run: python update_sources.py
