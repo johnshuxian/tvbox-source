@@ -1,14 +1,14 @@
 {
   "inputUrl": "yingchuang-input.json",
-  "checkedAt": "2026-12-02T17:44:20.499Z",
+  "checkedAt": "2026-12-05T03:45:27.994Z",
   "keyword": "长安",
   "summary": {
     "configs": 3,
     "parsedConfigs": 3,
     "directEntries": 140,
     "uniqueDomains": 56,
-    "ruleEntries": 816,
-    "usable": 32
+    "ruleEntries": 821,
+    "usable": 31
   },
   "configs": [
     {
@@ -16,7 +16,7 @@
       "url": "yingchuang-input.json",
       "fetchedUrl": "yingchuang-input.json",
       "error": "",
-      "siteCount": 851
+      "siteCount": 856
     },
     {
       "name": "站长资源站影视资源",
@@ -122,7 +122,7 @@
           "status": "可用",
           "error": "",
           "searchCount": 30,
-          "exampleTitle": "长安女子鉴",
+          "exampleTitle": "长安的荔枝 2025",
           "categoryCount": 30,
           "adultCategoryCount": 0,
           "isAdult": false
@@ -134,7 +134,7 @@
         "status": "可用",
         "error": "",
         "searchCount": 30,
-        "exampleTitle": "长安女子鉴",
+        "exampleTitle": "长安的荔枝 2025",
         "categoryCount": 30,
         "adultCategoryCount": 0,
         "isAdult": false
@@ -177,26 +177,11 @@
         {
           "name": "🥑┃量子┃资源",
           "url": "https://lzizy1.com/api.php/provide/vod/",
-          "status": "可用",
-          "error": "",
-          "searchCount": 20,
-          "exampleTitle": "长安月边关雪",
-          "categoryCount": 40,
-          "adultCategoryCount": 1,
-          "isAdult": false
+          "status": "不可用",
+          "error": "This operation was aborted"
         }
       ],
-      "selected": {
-        "name": "🥑┃量子┃资源",
-        "url": "https://lzizy1.com/api.php/provide/vod/",
-        "status": "可用",
-        "error": "",
-        "searchCount": 20,
-        "exampleTitle": "长安月边关雪",
-        "categoryCount": 40,
-        "adultCategoryCount": 1,
-        "isAdult": false
-      }
+      "selected": null
     },
     {
       "names": [
@@ -221,7 +206,7 @@
           "name": "🛰️飞速┃采集",
           "url": "https://www.feisuzyapi.com/api.php/provide/vod/?ac=list",
           "status": "不可用",
-          "error": "fetch failed"
+          "error": "接口未返回 JSON：<!-- 448755369788 --> <!DOCTYPE html> <html lang=\""
         }
       ],
       "selected": null
@@ -645,7 +630,7 @@
           "name": "🔮星空┃影视",
           "url": "https://api.tiankongapi.com/api.php/provide/vod/",
           "status": "不可用",
-          "error": "接口未返回 JSON：<!DOCTYPE html> <html lang=\"x-default\"> <head> "
+          "error": "HTTP 403"
         }
       ],
       "selected": null
