@@ -16,6 +16,11 @@
       "isAdult": false
     },
     {
+      "name": "量子┃资源",
+      "url": "https://lzizy1.com/api.php/provide/vod/",
+      "isAdult": false
+    },
+    {
       "name": "虎牙资源",
       "url": "https://www.huyaapi.com/api.php/provide/vod/at/json",
       "isAdult": false

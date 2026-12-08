@@ -1,14 +1,14 @@
 {
   "inputUrl": "yingchuang-input.json",
-  "checkedAt": "2026-12-05T03:45:27.994Z",
+  "checkedAt": "2026-12-08T07:50:23.878Z",
   "keyword": "长安",
   "summary": {
     "configs": 3,
     "parsedConfigs": 3,
     "directEntries": 140,
     "uniqueDomains": 56,
-    "ruleEntries": 821,
-    "usable": 31
+    "ruleEntries": 816,
+    "usable": 32
   },
   "configs": [
     {
@@ -16,7 +16,7 @@
       "url": "yingchuang-input.json",
       "fetchedUrl": "yingchuang-input.json",
       "error": "",
-      "siteCount": 856
+      "siteCount": 851
     },
     {
       "name": "站长资源站影视资源",
@@ -177,11 +177,26 @@
         {
           "name": "🥑┃量子┃资源",
           "url": "https://lzizy1.com/api.php/provide/vod/",
-          "status": "不可用",
-          "error": "This operation was aborted"
+          "status": "可用",
+          "error": "",
+          "searchCount": 20,
+          "exampleTitle": "长安月边关雪",
+          "categoryCount": 40,
+          "adultCategoryCount": 1,
+          "isAdult": false
         }
       ],
-      "selected": null
+      "selected": {
+        "name": "🥑┃量子┃资源",
+        "url": "https://lzizy1.com/api.php/provide/vod/",
+        "status": "可用",
+        "error": "",
+        "searchCount": 20,
+        "exampleTitle": "长安月边关雪",
+        "categoryCount": 40,
+        "adultCategoryCount": 1,
+        "isAdult": false
+      }
     },
     {
       "names": [
@@ -206,7 +221,7 @@
           "name": "🛰️飞速┃采集",
           "url": "https://www.feisuzyapi.com/api.php/provide/vod/?ac=list",
           "status": "不可用",
-          "error": "接口未返回 JSON：<!-- 448755369788 --> <!DOCTYPE html> <html lang=\""
+          "error": "fetch failed"
         }
       ],
       "selected": null
@@ -487,7 +502,7 @@
           "status": "可用",
           "error": "",
           "searchCount": 20,
-          "exampleTitle": "冬隅手记：屿见清欢胜长安",
+          "exampleTitle": "长安不渡旧人心       漫剧",
           "categoryCount": 51,
           "adultCategoryCount": 1,
           "isAdult": false
@@ -499,7 +514,7 @@
         "status": "可用",
         "error": "",
         "searchCount": 20,
-        "exampleTitle": "冬隅手记：屿见清欢胜长安",
+        "exampleTitle": "长安不渡旧人心       漫剧",
         "categoryCount": 51,
         "adultCategoryCount": 1,
         "isAdult": false
@@ -848,7 +863,7 @@
           "status": "可用",
           "error": "",
           "searchCount": 20,
-          "exampleTitle": "冬隅手记：屿见清欢胜长安",
+          "exampleTitle": "长安不渡旧人心       漫剧",
           "categoryCount": 51,
           "adultCategoryCount": 1,
           "isAdult": false
@@ -860,7 +875,7 @@
         "status": "可用",
         "error": "",
         "searchCount": 20,
-        "exampleTitle": "冬隅手记：屿见清欢胜长安",
+        "exampleTitle": "长安不渡旧人心       漫剧",
         "categoryCount": 51,
         "adultCategoryCount": 1,
         "isAdult": false
