@@ -1,3 +1,4 @@
+import { checkRules } from "./check-xptv.mjs";
 import { createDecipheriv } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -218,10 +219,13 @@ const queue = [
   { name: "站长资源站影视资源", url: zzzyproUrl, data: { sites: zzzyproSites }, depth: 0 },
   { name: "XPTV 订阅", url: process.env.YINGCHUANG_XPTV_SUBSCRIPTION || "https://raw.githubusercontent.com/fangkuia/XPTV/refs/heads/main/VOD/XPTV.json", depth: 0 },
 ];
-// 只复检旧订阅的 CMS 接口，不能把旧规则或子订阅当成本轮输入。
+// 旧订阅的 CMS 和 JS 规则分别复检，不展开旧子订阅。
 let previousSources = [];
+let previousSites = [];
 try {
-  previousSources = JSON.parse(await fs.readFile(outputPath, "utf8")).sources;
+  const previous = JSON.parse(await fs.readFile(outputPath, "utf8"));
+  previousSources = previous.sources;
+  previousSites = Array.isArray(previous.sites) ? previous.sites : [];
   if (!Array.isArray(previousSources)) throw new Error("旧订阅缺少 sources 数组");
 } catch (error) {
   if (error.code !== "ENOENT") throw error;
@@ -367,6 +371,21 @@ const sources = results
     url: item.selected.url,
     isAdult: item.selected.isAdult,
   }));
+const yunbo = {
+  name: "云播TV",
+  type: 3,
+  api: "csp_yunbo",
+  ext: "https://raw.githubusercontent.com/johnshuxian/tvbox-source/main/xptv/yunbo.js",
+};
+const fanqe = {
+  name: "番茄酱影视",
+  type: 3,
+  api: "csp_fanqe",
+  ext: "https://raw.githubusercontent.com/johnshuxian/tvbox-source/main/xptv/fanqe.js",
+};
+const dida = { name: "嘀嗒影视", type: 3, api: "csp_dida", ext: "https://raw.githubusercontent.com/johnshuxian/tvbox-source/main/xptv/dida.js" };
+const rebo = { name: "热播之家", type: 3, api: "csp_rebo", ext: "https://raw.githubusercontent.com/johnshuxian/tvbox-source/main/xptv/rebo.js" };
+const rules = await checkRules(xptvSites, previousSites, [yunbo, fanqe, dida, rebo]);
 await fs.mkdir(path.dirname(outputPath), { recursive: true });
 await fs.writeFile(
   reportPath,
@@ -387,6 +406,7 @@ await fs.writeFile(
       },
       configs,
       results,
+      xptv: rules.results,
     },
     null,
     2,
@@ -395,24 +415,6 @@ await fs.writeFile(
 );
 // 指定的规则订阅不可访问时保留上次结果，避免因网络故障发布缺失的规则。
 if (!xptvSites.length) throw new Error("XPTV 订阅没有可导入的规则，保留上一次结果");
-// 本仓库维护的规则始终加入订阅，避免定时更新时被上游清单覆盖。
-const yunbo = {
-  name: "云播TV",
-  type: 3,
-  api: "csp_yunbo",
-  ext: "https://raw.githubusercontent.com/johnshuxian/tvbox-source/main/xptv/yunbo.js",
-};
-const fanqe = {
-  name: "番茄酱影视",
-  type: 3,
-  api: "csp_fanqe",
-  ext: "https://raw.githubusercontent.com/johnshuxian/tvbox-source/main/xptv/fanqe.js",
-};
-const dida = { name: "嘀嗒影视", type: 3, api: "csp_dida", ext: "https://raw.githubusercontent.com/johnshuxian/tvbox-source/main/xptv/dida.js" };
-const rebo = { name: "热播之家", type: 3, api: "csp_rebo", ext: "https://raw.githubusercontent.com/johnshuxian/tvbox-source/main/xptv/rebo.js" };
-for (const localSite of [yunbo, fanqe, dida, rebo]) {
-  if (!xptvSites.some((site) => site.ext === localSite.ext)) xptvSites.push(localSite);
-}
-await fs.writeFile(outputPath, `${JSON.stringify({ sources, sites: xptvSites }, null, 2)}\n`, "utf8");
+await fs.writeFile(outputPath, `${JSON.stringify({ sources, sites: rules.sites }, null, 2)}\n`, "utf8");
 console.log(`完成：${sources.length} 条可用点播源 -> ${outputPath}`);
 console.log(`检测详情 -> ${reportPath}`);

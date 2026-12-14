@@ -20,15 +20,23 @@ test("只提取影视分类详情中的 VOD 接口，并转换 XML 地址", () =
   ]);
 });
 
-test("同域名优先综合接口，失败时尝试备用；规则订阅失败时保留旧结果", async () => {
+test("CMS 旧源优先和故障切换，XPTV 复检去重、剔除失效规则和订阅失败保护", async () => {
   const dir = await mkdtemp(path.join(tmpdir(), "yingchuang-test-"));
   let failGeneral = false;
   let failBackup = false;
+  const validRule = "function getConfig(){} function getCards(){} function search(){} function getTracks(){} function getPlayinfo(){}";
+  let rules = ["rule.js", "old.js", "gone.js", "slow.js"];
   const server = createServer((request, response) => {
     const url = new URL(request.url, "http://localhost");
     response.setHeader("content-type", "application/json");
     if (url.pathname === "/base") {
-      response.end(JSON.stringify({ sites: [{ name: "XPTV", type: 3, ext: `${base}/rule.js` }] }));
+      response.end(JSON.stringify({ sites: rules.map((file) => ({ name: file, type: 3, ext: base + "/" + file })) }));
+    } else if (url.pathname.endsWith(".js")) {
+      if (url.pathname === "/bad.js") return response.end("function (");
+      if (url.pathname === "/missing.js") return response.end("// function search(){}");
+      if (rules.includes("new.js") && url.pathname === "/gone.js") return response.writeHead(410).end();
+      if (rules.includes("new.js") && url.pathname === "/slow.js") return response.writeHead(503).end();
+      response.end(validRule);
     } else if (url.pathname === "/index") {
       response.end(`<div class="d-flex flex-fill"><i id="term-6"></i></div><div class="row"><div class="url-card"><a class="card" href="/sites/1.html"><strong>导航站</strong></a></div></div>`);
     } else if (url.pathname === "/sites/1.html") {
@@ -48,8 +56,10 @@ test("同域名优先综合接口，失败时尝试备用；规则订阅失败�
   const script = fileURLToPath(new URL("./probe-yingchuang.mjs", import.meta.url));
   const input = path.join(dir, "input.json");
   const output = path.join(dir, "vod.json");
+  // 本地模拟仓库维护的四条远程规则，避免测试依赖 GitHub。
+  const mock = "const request = fetch; globalThis.fetch = (url, options) => url.startsWith('https://raw.githubusercontent.com/') ? Promise.resolve(new Response(" + JSON.stringify(validRule) + ")) : request(url, options)";
   const run = () => new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, [script, input, output], {
+    const child = spawn(process.execPath, ["--import", "data:text/javascript," + encodeURIComponent(mock), script, input, output], {
       env: { ...process.env, YINGCHUANG_XPTV_SUBSCRIPTION: `${base}/base`, YINGCHUANG_ZZZYPRO_URL: `${base}/index`, YINGCHUANG_ZZZYPRO_CACHE: path.join(dir, "cache.json") },
       stdio: "ignore",
     });
@@ -66,12 +76,19 @@ test("同域名优先综合接口，失败时尝试备用；规则订阅失败�
     assert.deepEqual(result.sources, [
       { name: "导航站", url: `${base}/api.php/provide/vod/at/json/`, isAdult: false },
     ]);
-    assert.deepEqual(result.sites.map((site) => site.name), ["XPTV", "云播TV", "番茄酱影视", "嘀嗒影视", "热播之家"]);
-    assert.equal(result.sites[1].ext, "https://raw.githubusercontent.com/johnshuxian/tvbox-source/main/xptv/yunbo.js");
-    assert.equal(result.sites[2].ext, "https://raw.githubusercontent.com/johnshuxian/tvbox-source/main/xptv/fanqe.js");
+    assert.deepEqual(result.sites.map((site) => site.name), ["rule.js", "old.js", "gone.js", "slow.js", "云播TV", "番茄酱影视", "嘀嗒影视", "热播之家"]);
+    assert.equal(result.sites[4].ext, "https://raw.githubusercontent.com/johnshuxian/tvbox-source/main/xptv/yunbo.js");
+    assert.equal(result.sites[5].ext, "https://raw.githubusercontent.com/johnshuxian/tvbox-source/main/xptv/fanqe.js");
+    rules = ["new.js", "new.js", "bad.js", "missing.js", "rule.js"];
     failGeneral = true;
     assert.equal(await run(), 0);
     const fallback = JSON.parse(await readFile(output, "utf8"));
+    assert.deepEqual(fallback.sites.map((site) => site.name), [
+      "new.js", "rule.js", "old.js", "slow.js", "云播TV", "番茄酱影视", "嘀嗒影视", "热播之家",
+    ]);
+    const { xptv } = JSON.parse(await readFile(path.join(dir, "vod.report.json"), "utf8"));
+    assert.equal(xptv.find((item) => item.name === "bad.js").status, "失效");
+    assert.equal(xptv.find((item) => item.name === "slow.js").status, "待确认");
     assert.deepEqual(fallback.sources, [
       { name: "CMS 备用", url: `${base}/api.php/provide/vod/from/line`, isAdult: false },
     ]);
