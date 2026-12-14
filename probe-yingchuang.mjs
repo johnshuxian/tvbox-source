@@ -218,6 +218,18 @@ const queue = [
   { name: "站长资源站影视资源", url: zzzyproUrl, data: { sites: zzzyproSites }, depth: 0 },
   { name: "XPTV 订阅", url: process.env.YINGCHUANG_XPTV_SUBSCRIPTION || "https://raw.githubusercontent.com/fangkuia/XPTV/refs/heads/main/VOD/XPTV.json", depth: 0 },
 ];
+// 只复检旧订阅的 CMS 接口，不能把旧规则或子订阅当成本轮输入。
+let previousSources = [];
+try {
+  previousSources = JSON.parse(await fs.readFile(outputPath, "utf8")).sources;
+  if (!Array.isArray(previousSources)) throw new Error("旧订阅缺少 sources 数组");
+} catch (error) {
+  if (error.code !== "ENOENT") throw error;
+}
+const previousUrls = new Set(previousSources.map((source) => source.url));
+if (previousSources.length) {
+  queue.unshift({ name: "上次影窗订阅", url: outputName, data: { sources: previousSources }, depth: 0 });
+}
 const visited = new Set();
 const configs = [];
 const candidates = new Map();
@@ -230,7 +242,7 @@ while (queue.length) {
     visited.add(entry.url);
     return true;
   });
-  if (visited.size > 100)
+  if (visited.size > 100 + Number(previousSources.length > 0))
     throw new Error("配置线路超过 100 条，已停止递归展开");
   for (const config of await Promise.all(batch.map(loadConfig))) {
     configs.push({
@@ -299,10 +311,10 @@ while (queue.length) {
         isAdult: site.isAdult === true,
       };
       if (!candidates.has(key)) candidates.set(key, []);
-      if (
-        !candidates.get(key).some((existing) => existing.api === candidate.api)
-      )
-        candidates.get(key).push(candidate);
+      const variants = candidates.get(key);
+      const existing = variants.find((item) => item.api === candidate.api);
+      if (existing) existing.isAdult ||= candidate.isAdult;
+      else variants.push(candidate);
     }
   }
   console.log(
@@ -316,9 +328,10 @@ for (let offset = 0; offset < groups.length; offset += 6) {
   const batch = groups.slice(offset, offset + 6);
   const checked = await Promise.all(
     batch.map(async (variants) => {
-      // 优先综合接口；只有失败时才尝试同域名的指定线路。
+      // 先复检旧接口，失败后再按综合接口、HTTPS、短地址的顺序尝试新候选。
       variants.sort(
         (a, b) =>
+          Number(previousUrls.has(b.api)) - Number(previousUrls.has(a.api)) ||
           Number(/\/from\//i.test(new URL(a.api).pathname)) -
             Number(/\/from\//i.test(new URL(b.api).pathname)) ||
           Number(b.api.startsWith("https:")) -
@@ -327,6 +340,7 @@ for (let offset = 0; offset < groups.length; offset += 6) {
       const attempts = [];
       for (const candidate of variants) {
         const result = await probe(candidate);
+        result.previous = previousUrls.has(candidate.api);
         attempts.push(result);
         if (result.status === "可用") break;
       }
@@ -367,6 +381,8 @@ await fs.writeFile(
         directEntries,
         uniqueDomains: groups.length,
         ruleEntries,
+        previous: previousUrls.size,
+        retained: sources.filter((source) => previousUrls.has(source.url)).length,
         usable: sources.length,
       },
       configs,

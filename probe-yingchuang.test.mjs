@@ -23,6 +23,7 @@ test("只提取影视分类详情中的 VOD 接口，并转换 XML 地址", () =
 test("同域名优先综合接口，失败时尝试备用；规则订阅失败时保留旧结果", async () => {
   const dir = await mkdtemp(path.join(tmpdir(), "yingchuang-test-"));
   let failGeneral = false;
+  let failBackup = false;
   const server = createServer((request, response) => {
     const url = new URL(request.url, "http://localhost");
     response.setHeader("content-type", "application/json");
@@ -33,6 +34,7 @@ test("同域名优先综合接口，失败时尝试备用；规则订阅失败�
     } else if (url.pathname === "/sites/1.html") {
       response.end(`<article id="site-detail">${base}/api.php/provide/vod/at/xml/</article>`);
     } else if (url.pathname === "/cms" || url.pathname.startsWith("/api.php/provide/vod")) {
+      if (failBackup && url.pathname.includes("/from/")) return response.writeHead(503).end();
       if (failGeneral && !url.pathname.includes("/from/")) return response.writeHead(503).end();
       response.end(JSON.stringify(url.searchParams.has("ac")
         ? { list: [{ vod_id: 1, vod_name: "长安", vod_play_url: "第一集$https://example.com/video.m3u8" }] }
@@ -72,6 +74,22 @@ test("同域名优先综合接口，失败时尝试备用；规则订阅失败�
     const fallback = JSON.parse(await readFile(output, "utf8"));
     assert.deepEqual(fallback.sources, [
       { name: "CMS 备用", url: `${base}/api.php/provide/vod/from/line`, isAdult: false },
+    ]);
+    // 上游移除备用接口且综合接口恢复，仍优先保留复检通过的旧地址。
+    failGeneral = false;
+    await writeFile(input, JSON.stringify({ sites: [] }));
+    assert.equal(await run(), 0);
+    assert.deepEqual(JSON.parse(await readFile(output, "utf8")).sources, fallback.sources);
+    const report = async () => JSON.parse(await readFile(path.join(dir, "vod.report.json"), "utf8"));
+    assert.equal((await report()).summary.retained, 1);
+
+    failBackup = true;
+    assert.equal(await run(), 0);
+    assert.deepEqual(JSON.parse(await readFile(output, "utf8")).sources, result.sources);
+    const replaced = await report();
+    assert.equal(replaced.summary.retained, 0);
+    assert.deepEqual(replaced.results[0].attempts.map((item) => [item.previous, item.status]), [
+      [true, "不可用"], [false, "可用"],
     ]);
     const before = await readFile(output, "utf8");
     server.removeAllListeners("request");

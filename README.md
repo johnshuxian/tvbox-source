@@ -16,8 +16,8 @@ https://raw.githubusercontent.com/johnshuxian/tvbox-source/main/vod-yingchuang.j
 
 - GitHub Actions 按 `30 22 */3 * *` 定时运行，也可以在 Actions 中手动运行。按 UTC 的月份日期每三天触发，跨月不一定间隔 72 小时。
 - `update_sources.py` 拉取 `sources.json` 中的 TVBox 候选配置，并提取所有成功读取的配置作为检测候选；候选清单由维护者手动维护。
-- `probe-yingchuang.mjs` 读取影视导航的分类和各资源站详情，提取候选接口并与 TVBox 候选合并；CMS 接口按域名去重，优先检测综合接口，失败时尝试同域名的其他接口。通过搜索结果、详情和 HTTP(S) 播放地址检查后，再与指定的 XPTV 订阅一起生成 `vod-yingchuang.json`。去重时合并 `www` 与主域名，其他子域名分别保留；XPTV 规则不按域名去重；本仓库的四条规则会在每次生成时加入。仅抓取影视分类，遇到导航或详情暂时不可用时使用 `zzzypro-candidates.json` 中的上次候选。
-- `vod-yingchuang.report.json` 记录检测时间、各接口的结果和失败原因。网络或关键词可能影响检测结果；通过检测不代表视频一定能播放。如果 XPTV 订阅获取失败或没有规则，脚本报错并保留上一次结果。
+- `probe-yingchuang.mjs` 读取影视导航的分类和各资源站详情，提取候选接口并与 TVBox 候选合并；CMS 接口按域名去重。每次更新先复检上次输出的 `sources`，即使本次候选不再包含旧地址，只要通过检测就继续保留。旧地址失效或遇到新域名时，优先检测综合接口，再尝试同域名的其他接口。通过搜索结果、详情和 HTTP(S) 播放地址检查后，再与指定的 XPTV 订阅一起生成 `vod-yingchuang.json`。去重时合并 `www` 与主域名，其他子域名分别保留；XPTV 规则不按域名去重；本仓库的四条规则会在每次生成时加入。仅抓取影视分类，遇到导航或详情暂时不可用时使用 `zzzypro-candidates.json` 中的上次候选。
+- `vod-yingchuang.report.json` 记录检测时间、各接口的结果和失败原因。`summary.previous` 和 `summary.retained` 分别表示上次的接口数和本次保留数。网络或关键词可能影响检测结果；通过检测不代表视频一定能播放。如果 XPTV 订阅获取失败或没有规则，脚本报错并保留上一次结果。
 
 本地运行（需要 Python 3 和 Node.js 22）：
 
