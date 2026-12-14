@@ -24,13 +24,18 @@ test("CMS 旧源优先和故障切换，XPTV 复检去重、剔除失效规则�
   const dir = await mkdtemp(path.join(tmpdir(), "yingchuang-test-"));
   let failGeneral = false;
   let failBackup = false;
-  const validRule = "function getConfig(){} function getCards(){} function search(){} function getTracks(){} function getPlayinfo(){}";
+  const validRule = `
+    function getConfig(){} function getCards(){}
+    function search(){return {list:[{vod_name:"长安",ext:{id:1}}]}}
+    function getTracks(){return {list:[{tracks:[{ext:{id:1}}]}]}}
+    function getPlayinfo(){return {urls:["https://media.example/test.mp4"]}}
+  `;
   let rules = ["rule.js", "old.js", "gone.js", "slow.js"];
   const server = createServer((request, response) => {
     const url = new URL(request.url, "http://localhost");
     response.setHeader("content-type", "application/json");
     if (url.pathname === "/base") {
-      response.end(JSON.stringify({ sites: rules.map((file) => ({ name: file, type: 3, ext: base + "/" + file })) }));
+      response.end(JSON.stringify({ sites: rules.map((file) => ({ name: file, type: 3, ext: "https://rules.example/" + file })) }));
     } else if (url.pathname.endsWith(".js")) {
       if (url.pathname === "/bad.js") return response.end("function (");
       if (url.pathname === "/missing.js") return response.end("// function search(){}");
@@ -57,10 +62,23 @@ test("CMS 旧源优先和故障切换，XPTV 复检去重、剔除失效规则�
   const input = path.join(dir, "input.json");
   const output = path.join(dir, "vod.json");
   // 本地模拟仓库维护的四条远程规则，避免测试依赖 GitHub。
-  const mock = "const request = fetch; globalThis.fetch = (url, options) => url.startsWith('https://raw.githubusercontent.com/') ? Promise.resolve(new Response(" + JSON.stringify(validRule) + ")) : request(url, options)";
+  const mock = `
+    const request = fetch;
+    globalThis.fetch = async (url, options) => {
+      if (url.startsWith("https://raw.githubusercontent.com/")) return new Response(${JSON.stringify(validRule)});
+      if (url.startsWith("https://rules.example/")) return request(url.replace("https://rules.example", "${base}"));
+      if (url.startsWith("https://media.example/")) {
+        const data = Buffer.alloc(2048);
+        data.writeUInt32BE(24);
+        data.write("ftyp", 4);
+        data.write("mdat", 28);
+        return new Response(data);
+      }
+      return request(url, options);
+    };`;
   const run = () => new Promise((resolve, reject) => {
     const child = spawn(process.execPath, ["--import", "data:text/javascript," + encodeURIComponent(mock), script, input, output], {
-      env: { ...process.env, YINGCHUANG_XPTV_SUBSCRIPTION: `${base}/base`, YINGCHUANG_ZZZYPRO_URL: `${base}/index`, YINGCHUANG_ZZZYPRO_CACHE: path.join(dir, "cache.json") },
+      env: { ...process.env, GITHUB_EVENT_NAME: "schedule", YINGCHUANG_XPTV_SUBSCRIPTION: `${base}/base`, YINGCHUANG_ZZZYPRO_URL: `${base}/index`, YINGCHUANG_ZZZYPRO_CACHE: path.join(dir, "cache.json") },
       stdio: "ignore",
     });
     child.on("error", reject);
@@ -84,7 +102,7 @@ test("CMS 旧源优先和故障切换，XPTV 复检去重、剔除失效规则�
     assert.equal(await run(), 0);
     const fallback = JSON.parse(await readFile(output, "utf8"));
     assert.deepEqual(fallback.sites.map((site) => site.name), [
-      "new.js", "rule.js", "old.js", "slow.js", "云播TV", "番茄酱影视", "嘀嗒影视", "热播之家",
+      "new.js", "rule.js", "old.js", "gone.js", "slow.js", "云播TV", "番茄酱影视", "嘀嗒影视", "热播之家",
     ]);
     const { xptv } = JSON.parse(await readFile(path.join(dir, "vod.report.json"), "utf8"));
     assert.equal(xptv.find((item) => item.name === "bad.js").status, "失效");
@@ -99,12 +117,15 @@ test("CMS 旧源优先和故障切换，XPTV 复检去重、剔除失效规则�
     assert.deepEqual(JSON.parse(await readFile(output, "utf8")).sources, fallback.sources);
     const report = async () => JSON.parse(await readFile(path.join(dir, "vod.report.json"), "utf8"));
     assert.equal((await report()).summary.retained, 1);
+    assert.equal((await report()).xptv.find(item => item.name === "gone.js").failures, 2);
 
     failBackup = true;
     assert.equal(await run(), 0);
     assert.deepEqual(JSON.parse(await readFile(output, "utf8")).sources, result.sources);
     const replaced = await report();
     assert.equal(replaced.summary.retained, 0);
+    assert.equal(replaced.xptv.find(item => item.name === "gone.js").included, false);
+    assert.equal(replaced.xptv.find(item => item.name === "slow.js").included, true);
     assert.deepEqual(replaced.results[0].attempts.map((item) => [item.previous, item.status]), [
       [true, "不可用"], [false, "可用"],
     ]);

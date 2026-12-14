@@ -4,6 +4,11 @@
   "dependencies": {
     "acorn": "^8.19.2",
     "cheerio": "1.0.0",
-    "json5": "2.2.3"
+    "crypto-js": "^4.2.0",
+    "esbuild": "^0.28.2",
+    "ipaddr.js": "^2.5.0",
+    "json5": "2.2.3",
+    "quickjs-emscripten": "^0.32.0",
+    "undici": "^6.29.2"
   }
 }

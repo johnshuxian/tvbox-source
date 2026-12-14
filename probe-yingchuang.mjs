@@ -385,7 +385,16 @@ const fanqe = {
 };
 const dida = { name: "嘀嗒影视", type: 3, api: "csp_dida", ext: "https://raw.githubusercontent.com/johnshuxian/tvbox-source/main/xptv/dida.js" };
 const rebo = { name: "热播之家", type: 3, api: "csp_rebo", ext: "https://raw.githubusercontent.com/johnshuxian/tvbox-source/main/xptv/rebo.js" };
-const rules = await checkRules(xptvSites, previousSites, [yunbo, fanqe, dida, rebo]);
+// 订阅加载失败时不覆盖旧报告，避免把本次异常计入连续失败。
+if (!xptvSites.length) throw new Error("XPTV 订阅没有可导入的规则，保留上一次结果");
+let history = [];
+try {
+  history = JSON.parse(await fs.readFile(reportPath, "utf8")).xptv || [];
+} catch (error) {
+  if (error.code !== "ENOENT") throw error;
+}
+const rules = await checkRules(xptvSites, previousSites, [yunbo, fanqe, dida, rebo], history);
+console.log("XPTV 媒体抽查通过", rules.results.filter(item => item.media).length, "收录", rules.sites.length);
 await fs.mkdir(path.dirname(outputPath), { recursive: true });
 await fs.writeFile(
   reportPath,
@@ -413,8 +422,6 @@ await fs.writeFile(
   )}\n`,
   "utf8",
 );
-// 指定的规则订阅不可访问时保留上次结果，避免因网络故障发布缺失的规则。
-if (!xptvSites.length) throw new Error("XPTV 订阅没有可导入的规则，保留上一次结果");
 await fs.writeFile(outputPath, `${JSON.stringify({ sources, sites: rules.sites }, null, 2)}\n`, "utf8");
 console.log(`完成：${sources.length} 条可用点播源 -> ${outputPath}`);
 console.log(`检测详情 -> ${reportPath}`);
