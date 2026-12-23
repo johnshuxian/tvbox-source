@@ -1,13 +1,13 @@
 {
   "inputUrl": "yingchuang-input.json",
-  "checkedAt": "2026-12-20T01:18:56.855Z",
+  "checkedAt": "2026-12-23T02:44:31.221Z",
   "keyword": "长安",
   "summary": {
     "configs": 4,
     "parsedConfigs": 4,
     "directEntries": 104,
     "uniqueDomains": 47,
-    "ruleEntries": 814,
+    "ruleEntries": 815,
     "previous": 26,
     "retained": 26,
     "usable": 26
@@ -25,7 +25,7 @@
       "url": "yingchuang-input.json",
       "fetchedUrl": "yingchuang-input.json",
       "error": "",
-      "siteCount": 865
+      "siteCount": 866
     },
     {
       "name": "站长资源站影视资源",
@@ -678,7 +678,7 @@
           "status": "可用",
           "error": "",
           "searchCount": 20,
-          "exampleTitle": "长安异事录",
+          "exampleTitle": "长安辞心",
           "categoryCount": 56,
           "adultCategoryCount": 3,
           "isAdult": false,
@@ -691,7 +691,7 @@
         "status": "可用",
         "error": "",
         "searchCount": 20,
-        "exampleTitle": "长安异事录",
+        "exampleTitle": "长安辞心",
         "categoryCount": 56,
         "adultCategoryCount": 3,
         "isAdult": false,
@@ -740,7 +740,7 @@
           "status": "可用",
           "error": "",
           "searchCount": 20,
-          "exampleTitle": "长安异事录",
+          "exampleTitle": "半缕残魂赴长安",
           "categoryCount": 43,
           "adultCategoryCount": 1,
           "isAdult": false,
@@ -753,7 +753,7 @@
         "status": "可用",
         "error": "",
         "searchCount": 20,
-        "exampleTitle": "长安异事录",
+        "exampleTitle": "半缕残魂赴长安",
         "categoryCount": 43,
         "adultCategoryCount": 1,
         "isAdult": false,
@@ -833,7 +833,7 @@
           "status": "可用",
           "error": "",
           "searchCount": 20,
-          "exampleTitle": "长安异事录",
+          "exampleTitle": "长安辞心",
           "categoryCount": 43,
           "adultCategoryCount": 1,
           "isAdult": false,
@@ -846,7 +846,7 @@
         "status": "可用",
         "error": "",
         "searchCount": 20,
-        "exampleTitle": "长安异事录",
+        "exampleTitle": "长安辞心",
         "categoryCount": 43,
         "adultCategoryCount": 1,
         "isAdult": false,
@@ -983,7 +983,7 @@
           "name": "🛰️飞速┃采集",
           "url": "https://www.feisuzyapi.com/api.php/provide/vod/?ac=list",
           "status": "不可用",
-          "error": "接口未返回 JSON：<!-- 925747010328 --> <!DOCTYPE html> <html lang=\"",
+          "error": "接口未返回 JSON：<!-- 211978625327 --> <!DOCTYPE html> <html lang=\"",
           "previous": false
         }
       ],
@@ -1496,14 +1496,16 @@
       "previous": true,
       "stage": "搜索",
       "keywords": [
-        "长安"
+        "长安",
+        "爱情",
+        "龙"
       ],
       "matched": 0,
       "lines": 0,
       "resolved": 0,
-      "requests": 1,
+      "requests": 3,
       "status": "待确认",
-      "error": "请求超时",
+      "error": "匹配影片不足",
       "failures": 0,
       "included": true
     },
@@ -1522,7 +1524,7 @@
       "requests": 11,
       "status": "抽查失败",
       "error": "解析未通过",
-      "failures": 1,
+      "failures": 2,
       "included": true
     },
     {
@@ -1554,10 +1556,10 @@
       "matched": 3,
       "lines": 3,
       "resolved": 3,
-      "requests": 15,
-      "status": "抽查失败",
-      "error": "媒体未通过",
-      "failures": 2,
+      "requests": 14,
+      "status": "待确认",
+      "error": "请求超时",
+      "failures": 0,
       "included": true
     },
     {
@@ -1613,7 +1615,7 @@
       "resolved": 0,
       "requests": 3,
       "status": "待确认",
-      "error": "请求超时",
+      "error": "HTTP 523",
       "failures": 0,
       "included": true
     },
@@ -1645,9 +1647,9 @@
         "长安"
       ],
       "matched": 1,
-      "lines": 2,
-      "resolved": 2,
-      "requests": 9,
+      "lines": 1,
+      "resolved": 1,
+      "requests": 7,
       "status": "媒体抽查通过",
       "media": "HLS",
       "failures": 0,
