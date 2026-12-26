@@ -1,13 +1,13 @@
 {
   "inputUrl": "yingchuang-input.json",
-  "checkedAt": "2026-12-23T02:44:31.221Z",
+  "checkedAt": "2026-12-26T02:33:43.830Z",
   "keyword": "长安",
   "summary": {
     "configs": 4,
     "parsedConfigs": 4,
     "directEntries": 104,
     "uniqueDomains": 47,
-    "ruleEntries": 815,
+    "ruleEntries": 795,
     "previous": 26,
     "retained": 26,
     "usable": 26
@@ -25,7 +25,7 @@
       "url": "yingchuang-input.json",
       "fetchedUrl": "yingchuang-input.json",
       "error": "",
-      "siteCount": 866
+      "siteCount": 846
     },
     {
       "name": "站长资源站影视资源",
@@ -983,7 +983,7 @@
           "name": "🛰️飞速┃采集",
           "url": "https://www.feisuzyapi.com/api.php/provide/vod/?ac=list",
           "status": "不可用",
-          "error": "接口未返回 JSON：<!-- 211978625327 --> <!DOCTYPE html> <html lang=\"",
+          "error": "接口未返回 JSON：<!-- 320629054261 --> <!DOCTYPE html> <html lang=\"",
           "previous": false
         }
       ],
@@ -1043,7 +1043,7 @@
           "name": "🥘微吧┃影视",
           "url": "https://cjhwba.com/api.php/provide/vod/?ac=list",
           "status": "不可用",
-          "error": "接口未返回 JSON：<!DOCTYPE html><html lang=\"zh-CN\"><head><meta char",
+          "error": "接口未返回 JSON：<!doctype html> <html lang=\"zh-CN\"> <head> <me",
           "previous": false
         }
       ],
@@ -1073,7 +1073,7 @@
           "name": "🔮星空┃影视",
           "url": "https://api.tiankongapi.com/api.php/provide/vod/",
           "status": "不可用",
-          "error": "HTTP 403",
+          "error": "fetch failed",
           "previous": false
         }
       ],
@@ -1524,8 +1524,8 @@
       "requests": 11,
       "status": "抽查失败",
       "error": "解析未通过",
-      "failures": 2,
-      "included": true
+      "failures": 3,
+      "included": false
     },
     {
       "name": "路漫漫",
@@ -1556,10 +1556,10 @@
       "matched": 3,
       "lines": 3,
       "resolved": 3,
-      "requests": 14,
-      "status": "待确认",
-      "error": "请求超时",
-      "failures": 0,
+      "requests": 15,
+      "status": "抽查失败",
+      "error": "媒体未通过",
+      "failures": 1,
       "included": true
     },
     {
